@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万圣节：从驱鬼火把到挨家讨糖</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>万圣节：从驱鬼火把到挨家讨糖</h1>
+            <p class="subtitle">1927年加拿大一份报纸写下「不给糖就捣蛋」。这句话走了近百年，才变成今天的样子。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="孩子站在老式木门前讨糖，门内递出一把糖果" class="dino-image">
+            <div class="image-caption">讨糖从一句威胁话开始，慢慢变成街坊间的交换</div>
+        </div>
+
+        
+<h2>第一章 · 一句威胁话，怎么变成了游戏</h2>
+<p>1927年11月，加拿大阿尔伯塔省的一家报纸记录了一句话。孩子站在门口说：不给糖就捣蛋。</p>
+<p>这句话听起来像威胁。它确实是从威胁开始的。就像一次小小的谈判：你给吃的，我不动你的门窗。</p>
+<p>更早的北美万圣夜，主角不是糖果。年轻人会搬走大门，推倒院子里的厕所，往窗户上抹肥皂。</p>
+<p>1938年之前，这类恶作剧越来越过火。城市开始想办法，把破坏换成交换。</p>
+<p>1938年，得梅因市推出「乞讨夜」。孩子挨家要吃的，还得先讲个笑话。市里的记录显示，那晚财物损坏明显减少。</p>
+<div class="fun-fact">
+    <div class="fun-fact-title">🕯️ 灵魂饼</div>
+    中世纪英格兰有「灵魂饼」：穷人挨家讨一种小圆饼，替主人家的亡灵祈祷。讨食与万圣夜的关系，学界至今仍有争议。
+</div>
+<p>那么，这种交换为什么挑在10月底？</p>
+
+
+        
+<h2>第二章 · 冬天开始的那一天</h2>
+<p>2000多年前，爱尔兰一带的凯尔特人过萨温节。日期大致对应今天的11月1日。</p>
+<p>那是收获结束、牲畜回圈的日子。也是他们眼里一年的开始。打个比方，相当于我们过完除夕，准备迎接新年。</p>
+<p>大英百科全书的记录说，人们相信这一夜活人和死人的界线会变薄。他们在山顶点火，再把火带回家。</p>
+<p>有人戴上面具，让游荡的魂认不出来。这只是为了防水患吗？不是。具体怎么传下来的，还不确定。</p>
+<p>这个解释有前提：它只说明了节日的一部分。宗教日历还贡献了另一半。</p>
+<div class="fun-fact pink">
+    <div class="fun-fact-title">🔥 山上的火</div>
+    萨温节的火不是烟花。它是重新点燃家中炉火的方式。冬天来了，火种要重新取。
+</div>
+<p>那另一半是怎么来的？</p>
+
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="秋夜山顶燃起一堆火，戴面具的人影围在四周" class="dino-image">
+            <div class="image-caption">萨温节的火把，送走夏天，迎接冬天</div>
+        </div>
+
+        
+<h2>第三章 · 一个改日期的决定</h2>
+<p>公元7世纪，教宗博尼法斯四世设立诸圣节。最初日期是5月13日。</p>
+<p>一个世纪后，教宗额我略三世把它改到11月1日。第二天又被定为诸灵节。</p>
+<p>诸圣节前夜的英文，原本叫 All Hallows' Eve。念快一点，就成了 Halloween。</p>
+<p>就像把「诸圣节前夜」这几个字连读，慢慢缩成一个新词。名字变了，日期留在了原处。</p>
+<p>教宗为什么改日期，史料没有写清。有研究推测，这是为了承接已有的秋季节日。学界没有共识。</p>
+<p>到中世纪结束，宗教日和世俗日已经混在一起。英国宗教改革后，它在新教地区变成普通节庆。</p>
+<div class="fun-fact green">
+    <div class="fun-fact-title">📅 两个节日</div>
+    诸圣节在11月1日，诸灵节在11月2日。万圣夜是10月31日晚上，不是11月1日晚上。
+</div>
+<p>那盏被人提着的灯，又是谁做的？</p>
+
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="旧日历被翻过一页，日期从一处移到另一处" class="dino-image">
+            <div class="image-caption">万圣夜的名字，来自改过一次的日期</div>
+        </div>
+
+        
+<h2>第四章 · 萝卜灯漂洋过海</h2>
+<p>早期的灯用萝卜刻成，里面放一块烧着的炭。这叫杰克灯。名字来自爱尔兰的吝啬鬼传说。</p>
+<p>1845年到1852年，爱尔兰发生大饥荒。超过100万人离开家乡，很多人去了北美。</p>
+<p>他们带去了刻灯的老办法。到了北美，萝卜不好找，南瓜却遍地都是。</p>
+<p>南瓜更大，瓤更软，用小勺就能挖空。相当于把硬纸板换成了软泥，雕刻容易得多。</p>
+<p>自然杂志2025年的一篇论文指出，南瓜灯在19世纪并不常见。真正流行，是20世纪的事。</p>
+<p>不过在感恩节，人们曾把南瓜脸刻成笑脸。气氛不同，做法却一样。</p>
+<div class="fun-fact orange">
+    <div class="fun-fact-title">🎃 先甜后吓</div>
+    南瓜灯最早在感恩节是笑脸。搬到万圣夜，脸才慢慢变得吓人。
+</div>
+<p>灯亮起来以后，门口那句讨糖的话才慢慢成形。可谁最先说出第一句？</p>
+
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="一只小萝卜灯和一只大南瓜灯并排放在石台上" class="dino-image">
+            <div class="image-caption">萝卜灯到了北美，换成了更大的南瓜</div>
+        </div>
+
+        
+<h2>第五章 · 糖果、价格和安全边界</h2>
+<p>早期讨糖拿到的不一定是糖。水果、坚果、硬币，都可能被塞进口袋。好比把现在的糖果袋，换成一把零嘴。</p>
+<p>1952年，一部卡通片让讨糖传遍美国家庭。糖果厂也开始卖一粒粒独立包装的糖。</p>
+<p>美国零售联合会统计报告说，美国人一年大约花掉110亿美元过万圣节。其中糖果支出约占45亿美元。</p>
+<p>换算一下，这笔钱相当于每个家庭安排一场小型聚会。数字很大，落到每家却不多。</p>
+<p>这套玩法有边界。前提是邻里互相认识。住得分散、关门闭户的地方，就很难照搬。</p>
+<p>而且糖吃多了有代价。家长通常会限量，或者挑出有包装的糖。</p>
+<p>万圣节从驱鬼的火把走到糖果袋，走了两千多年。还没解决的是：怎么让热闹不越过安全的线。</p>
+<div class="fun-fact">
+    <div class="fun-fact-title">🍬 糖从哪来</div>
+    20世纪40年代，糖曾要凭票供应。那几年，讨糖的习惯一度慢了下来。
+</div>
+<p>明年10月31日，门口的客人还会说什么？</p>
+
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="现代住宅门口，家长从糖果袋里挑出几颗" class="dino-image">
+            <div class="image-caption">糖吃多了有代价：热闹也要有边界</div>
+        </div>
+        
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        
+<div class="quiz-section" data-quiz="2">
+    <div class="quiz-title">🎯 互动小测试</div>
+
+    <div class="quiz-question" data-answer="B">
+        <p class="q-stem">1927年报纸记录的门口那句话是什么？</p>
+        <ul class="q-opts">
+            <li data-k="A">请给我糖果</li>
+            <li data-k="B">不给糖就捣蛋</li>
+            <li data-k="C">今晚有月亮吗</li>
+            <li data-k="D">明天见朋友吧</li>
+        </ul>
+        <details class="q-ans"><summary>看答案</summary>
+            <p><b>B</b>　解析：加拿大报纸记录下了这句讨糖话。</p>
+        </details>
+    </div>
+
+    <div class="quiz-question" data-answer="C">
+        <p class="q-stem">萨温节大致对应今天哪个日期？</p>
+        <ul class="q-opts">
+            <li data-k="A">1月1日</li>
+            <li data-k="B">5月13日</li>
+            <li data-k="C">11月1日</li>
+            <li data-k="D">12月25日</li>
+        </ul>
+        <details class="q-ans"><summary>看答案</summary>
+            <p><b>C</b>　解析：凯尔特人的新年从11月1日算起。</p>
+        </details>
+    </div>
+
+    <div class="quiz-question" data-answer="B">
+        <p class="q-stem">早期的杰克灯最初用什么蔬菜刻成？</p>
+        <ul class="q-opts">
+            <li data-k="A">南瓜</li>
+            <li data-k="B">萝卜</li>
+            <li data-k="C">苹果</li>
+            <li data-k="D">土豆</li>
+        </ul>
+        <details class="q-ans"><summary>看答案</summary>
+            <p><b>B</b>　解析：爱尔兰人刻萝卜，移民北美后才改用南瓜。</p>
+        </details>
+    </div>
+
+    <div class="quiz-question" data-answer="A">
+        <p class="q-stem">爱尔兰人大批迁往北美是哪一段时间？</p>
+        <ul class="q-opts">
+            <li data-k="A">1845至1852年</li>
+            <li data-k="B">1927至1938年</li>
+            <li data-k="C">1950至1952年</li>
+            <li data-k="D">2000至2005年</li>
+        </ul>
+        <details class="q-ans"><summary>看答案</summary>
+            <p><b>A</b>　解析：大饥荒那几年，超过100万人离开爱尔兰。</p>
+        </details>
+    </div>
+
+    <div class="quiz-question" data-answer="A">
+        <p class="q-stem">文章说这套讨糖玩法的一个边界是什么？</p>
+        <ul class="q-opts">
+            <li data-k="A">邻里之间都认识</li>
+            <li data-k="B">必须在海边举行</li>
+            <li data-k="C">只能在白天进行</li>
+            <li data-k="D">由学校统一发放</li>
+        </ul>
+        <details class="q-ans"><summary>看答案</summary>
+            <p><b>A</b>　解析：住得分散、关门闭户的地方很难照搬。</p>
+        </details>
+    </div>
+</div>
+
+<div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢阅读！希望你学到了很多知识！</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本故事由 AI 助手小巴为小朋友精心制作 🚌</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
