@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>感恩节：那顿饭没火鸡，日期改了三次</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>感恩节：那顿饭没火鸡，日期改了三次</h1>
+            <p class="subtitle">1621年一场三天宴席只留下几行字，今天的日子却是1941年国会定下的</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="傍晚的玉米田边，一份泛黄信件摊在木桌上，远处有人们围坐宴饮的剪影" class="dino-image">
+            <div class="image-caption">1621年那顿饭，只留下几行字</div>
+        </div>
+
+                <h2>第一章 · 1621年秋天，那顿饭只留下几行字</h2>
+        <p>1621年秋天，北美普利茅斯的定居点刚收完玉米。谁也没想到，这顿饭日后会被记成一个全国节日。殖民者爱德华·温斯洛在12月11日给朋友写信，顺口提到一场宴席。</p>
+        <p>他写，四个人出去打野禽，一天打的够所有人吃将近一周。约九十名万帕诺亚格人来了，首领马萨索伊特也在其中。双方一起待了三天，客人带来五只鹿。</p>
+        <p>这封信印在1622年的小册子里。皮尔格林大厅博物馆指出，关于那顿饭，同时代的记录只有两份。另一份出自总督威廉·布拉德福。</p>
+        <p>两份记录加起来，字数不多。就像想知道一场运动会的结果，只找到一张写了三行的纸条。真实情况是，我们确实只能靠这几行字复原它。</p>
+        <p>其实今天盘中的烤火鸡、桌上的南瓜派，信里一个字都没有。这场秋收宴，和现在这个节日之间，还隔着两百多年。</p>
+        <div class="fun-fact orange">
+            <div class="fun-fact-title">🧾 一行字的重量</div>
+            <p>温斯洛写那顿饭，只用了不到两百个英文词。今天的感恩节大餐，光菜谱就能写满一页。</p>
+        </div>
+
+                <h2>第二章 · 五只鹿有记录，火鸡没有</h2>
+        <p>温斯洛写的是「野禽」，没说是哪种鸟。布拉德福的记录里提到过野火鸡，但没讲那天餐桌上是否摆了火鸡。</p>
+        <p>那顿饭有南瓜派吗？大英百科全书给出的条件是：定居点烤炉很少，糖也不够。</p>
+        <p>做个换算。做派要面粉、糖和烤炉。这三样，在1640年前的普利茅斯都不宽裕。所以派出现在那张桌上，可能性很小。</p>
+        <p>学者根据记录推测，当时可能有鱼、鳗鱼、贝类、蔬菜和啤酒。这只是推测，不是留下来的菜单。</p>
+        <p>还有一层。两份记录都出自殖民者。万帕诺亚格人怎么记这三天？没有文字留下。</p>
+        <p>这不是小事。1970年起，一些美洲原住民在感恩节当天到普利茅斯举行全国哀悼日。同一场秋收宴，两拨人的记法并不一样。</p>
+        <p>能确定的，是人数和鹿的数量。不能确定的，是菜单，以及另一方的感受。</p>
+        <div class="fun-fact pink">
+            <div class="fun-fact-title">🦌 数字对得上</div>
+            <p>约九十名客人，三天，五只鹿。这是那顿饭留下最清楚的三个数。</p>
+        </div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="长桌上摆着烤禽与鹿肉，旁边一只空南瓜派盘，桌上没有火鸡" class="dino-image">
+            <div class="image-caption">五只鹿有记录，火鸡和南瓜派没有</div>
+        </div>
+
+                <h2>第三章 · 日期被挪了两次，最后写进法律</h2>
+        <p>前面说的是一顿饭，接着看那个日子。1789年，华盛顿按国会要求，宣布11月26日为全国感恩日。此后总统陆续发过公告，日子并不固定。</p>
+        <p>把它推成年年都过的节日，靠的是一位杂志编辑。萨拉·约瑟法·黑尔从1827年起，写了36年文章和信件，寄给州长、参议员和总统。</p>
+        <p>36年有多长？差不多是一个孩子从出生到大学毕业，再工作十几年。1863年10月3日，林肯终于公告：11月最后一个星期四为全国感恩日。</p>
+        <p>日子还被挪过。1939年，罗斯福为了拉长购物季，把它提前一周。不少州不跟，那一年有些人过了两个感恩节。1940年他又提前，争议更大。</p>
+        <p>就像一根被两头拉的橡皮筋。真实情况是，1941年10月国会通过决议，12月改成「11月第四个星期四」，第二年生效。</p>
+        <p>美国政府出版局特意说明：第四个星期四，不一定是这个月最后一个。</p>
+        <p>加拿大另有一条路。1578年海上远征队办过感恩仪式；1879年议会定在11月6日；1957年起改成10月第二个星期一。</p>
+        <p>同一个名字，两个国家两个日子。法定的那一天，是公告和投票定下来的，不是从1621年一路传下来的。</p>
+        <div class="fun-fact green">
+            <div class="fun-fact-title">🗓️ 两种算法</div>
+            <p>美国看11月第四个星期四。加拿大看10月第二个星期一。都在秋天，但不是同一天。</p>
+        </div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="摊开的日历上，11月的好几个星期四被红笔圈了又划掉，最后一个被正式标记" class="dino-image">
+            <div class="image-caption">日期被挪了两次，最后写进法律</div>
+        </div>
+
+                <h2>第四章 · 火鸡是后来才坐上主位的</h2>
+        <p>1621年那桌大概没有火鸡。那今天为什么几乎家家都烤一只？美国火鸡联合会说，将近90%的美国人会在感恩节吃火鸡。</p>
+        <p>90%是什么概念？相当于一百个人里，有九十个盘子里都有它。</p>
+        <p>变化发生在19世纪。节日定下来以后，菜谱、报纸和商店开始给它配一套固定的菜。</p>
+        <p>火鸡体型大，够一大家子分；秋天正好肥。这些条件让它合适，再加上商人推，它就越来越常见。</p>
+        <p>到1879年前后，感恩节晚餐的样子已经接近今天：填馅、土豆泥、蔓越莓酱、南瓜派。</p>
+        <p>游行也是后来加的。1924年，纽约梅西百货办了第一次感恩节游行，后来成了沿街两英里多的年度表演。</p>
+        <p>这就像给一个旧日子换新衣服。真实情况是，衣服年年换，日子本身没换，1941年的法律还写着那一天。</p>
+        <p>所以今天的菜单不是古礼，是一百多年里慢慢长出来的搭配。</p>
+        <div class="fun-fact">
+            <div class="fun-fact-title">🎈 两英里多</div>
+            <p>梅西百货的游行路线约2.5英里。换算一下，差不多是四个标准足球场连起来那么长。</p>
+        </div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="一只烤火鸡被端上现代餐桌，旁边是土豆泥和南瓜派，墙上是旧报纸" class="dino-image">
+            <div class="image-caption">火鸡和派，是后来才摆上桌的</div>
+        </div>
+
+                <h2>第五章 · 这顿饭不是「第一次感恩节」</h2>
+        <p>前面讲完饭桌和日历，还剩一个说法要拆开。把1621年那场宴席称作「第一次」，其实是一种简化说法。</p>
+        <p>1565年，西班牙人在佛罗里达圣奥古斯丁办过感谢聚餐。1619年12月4日，弗吉尼亚的英国移民也读过一份感恩公告。</p>
+        <p>更早的还有1578年加拿大的海上仪式。这些算不算「第一次」，学界没有共识。</p>
+        <p>还有一条边界：现代节日和那顿饭之间，并没有一条不断的线。历史学者指出，有关普利茅斯秋收宴的文字，是1850年代才被重新翻出来的。</p>
+        <p>换句话说，1863年林肯定日子的时候，知道那顿饭的人并不多。把它讲成「传承至今」，会漏掉中间两百多年。</p>
+        <p>还没解决的是：万帕诺亚格人怎么看这三天。他们没有留下文字，我们只能读到访客写下的那一面。</p>
+        <p>知道这一点，再看那张餐桌，能看到的东西会多一些。</p>
+        <div class="fun-fact pink">
+            <div class="fun-fact-title">📜 另一种记得</div>
+            <p>1970年起，感恩节当天有人在普利茅斯举行全国哀悼日。同一个日子，也可以用来记住另一段历史。</p>
+        </div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="同一片秋收场地分成左右两半，一边是欢宴的剪影，一边是静默的纪念人群" class="dino-image">
+            <div class="image-caption">同一场秋收宴，两拨人记下的东西不一样</div>
+        </div>
+        
+        <!-- ⬇⬇ 互动小测试（5题·v2格式：答案只写在 data-answer） ⬇⬇ -->
+        <div class="quiz-section">
+            <h2 class="quiz-title">🧠 互动小测试</h2>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">温斯洛的信里写到客人带来了几只鹿？</p>
+                <ul class="q-opts">
+                    <li data-k="A">三只</li>
+                    <li data-k="B">五只</li>
+                    <li data-k="C">九只</li>
+                    <li data-k="D">十二只</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary><p><b>B</b>　解析：信里写客人猎了五只鹿带来。</p></details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">1621年那顿饭为什么不太可能有南瓜派？</p>
+                <ul class="q-opts">
+                    <li data-k="A">缺糖和烤炉</li>
+                    <li data-k="B">南瓜还没被发现</li>
+                    <li data-k="C">当地人禁止吃甜食</li>
+                    <li data-k="D">那天大家只吃肉</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary><p><b>A</b>　解析：定居点烤炉少、糖不够，做派的条件不足。</p></details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">1941年美国国会把感恩节定在哪一天？</p>
+                <ul class="q-opts">
+                    <li data-k="A">11月最后一个星期四</li>
+                    <li data-k="B">11月第四个星期四</li>
+                    <li data-k="C">10月第二个星期一</li>
+                    <li data-k="D">11月26日</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary><p><b>B</b>　解析：第四个星期四有时并不是当月最后一个。</p></details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">加拿大现在在哪一天庆祝感恩节？</p>
+                <ul class="q-opts">
+                    <li data-k="A">11月26日</li>
+                    <li data-k="B">11月第四个周四</li>
+                    <li data-k="C">10月第二个周一</li>
+                    <li data-k="D">每年1月1日</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary><p><b>C</b>　解析：加拿大从1957年起改在10月第二个星期一。</p></details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">为什么不能把1621年那顿饭叫第一次感恩节？</p>
+                <ul class="q-opts">
+                    <li data-k="A">1565年已有聚餐</li>
+                    <li data-k="B">1621年才是第一次</li>
+                    <li data-k="C">记录只剩两行</li>
+                    <li data-k="D">当时还没建城</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary><p><b>A</b>　解析：北美更早就有感恩仪式，学界对此没有共识。</p></details>
+            </div>
+        </div>
+
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢阅读！希望你学到了很多知识！</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本故事由 AI 助手小巴为小朋友精心制作 🚌</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
