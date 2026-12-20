@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蕨类植物：没有花的绿色先行者</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>蕨类植物：没有花的绿色先行者</h1>
+            <p class="subtitle">4 亿年前登上陆地，靠一层水膜完成传宗接代</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="潮湿林下，一株蕨类卷曲的嫩芽正在展开羽状叶，叶片上有露珠" class="dino-image">
+            <div class="image-caption">幼叶拳卷是蕨类的身份标志，展开后才成为羽状复叶。</div>
+        </div>
+
+        <h2>第一章 一株桫椤，把叶子举到 2 米高</h2>
+<p>2024 年夏天，云南南部的沟谷里，一株桫椤撑开了 2 米长的羽状叶。整棵树能长到 8 米以上。换算一下，相当于两层半楼房那么高。中国科学院武汉植物园的科普资料把它列为现存最高的蕨类植物之一。</p>
+<p>叶冠像一把撑开的伞。伞面不是装饰，羽状叶这样摊开，能把光分给更多小叶。</p>
+<p>它不开花，不结果，也找不到一粒种子。叶片背面只有一排排褐色的斑点，那是孢子囊群。每个囊群里藏着数以千计的孢子，成熟后随风飘走。</p>
+<p>反常识的地方就在这里。没有种子的植物，听起来像演化的半成品。可蕨类的祖先在距今约 4 亿年前就登上了陆地，比种子植物早了上亿年。它们曾经是地球上最早的高等陆生植物，靠一层薄水膜就能传宗接代。</p>
+<p>这篇文章要讲清两件事。第一，蕨类凭什么在陆地上站住脚。第二，既然这么早成功，为什么今天多数蕨类只能蜷在阴湿的林下。</p>
+<div class="fun-fact pink"><div class="fun-fact-title">🌿 小知识</div><p>蕨类也叫羊齿植物。古希腊语里 pteris 的意思是羽毛，说的正是它像羽毛一样的叶子。</p></div>
+
+        <h2>第二章 一套输水管道，让植物离开水边</h2>
+<p>苔藓的假根只能贴着地表吸水，植株长不高。蕨类第一次有了真正的根、茎、叶分化，根能扎进土里取水，茎里出现了运输水分的维管束。</p>
+<p>这套管道是分水岭。中国科学院武汉植物园的资料指出，维管组织的出现让运输效率成倍提高，植物才算真正适应陆地生活。</p>
+<p>叶子也变了用途。它成为专门的光合器官，展开更大的面积接收阳光；叶片蒸腾散水，又反过来拉动根部的水往上走。根、茎、叶连成一条完整的供水链。</p>
+<p>桫椤把这套系统用到极致。科普中国的记录显示，它的树干直径 10 至 20 厘米，叶片集中在顶端；茎干表面还长着直径约 1 毫米的气生根，能从潮湿空气里取水。</p>
+<div class="fun-fact"><div class="fun-fact-title">💧 小知识</div><p>桫椤的茎干外面裹着一层气生根，像随身带了个迷你水库。这是它能在浅根系条件下长到 8 米的原因之一。</p></div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="蕨类根、茎、叶的输水通道剖面，水从根部沿维管束向上运输到展开的叶片" class="dino-image">
+            <div class="image-caption">真正的根和维管束，是蕨类离开水边的关键装备。</div>
+        </div>
+
+        <h2>第三章 一枚孢子，要走完两段人生</h2>
+<p>蕨类的种子缺席，改用孢子繁殖。但孢子不能直接长成蕨。它要先长成另一株植物，再回到蕨。这两段人生差别极大。</p>
+<p>第一段是孢子体。这是我们看见的那株蕨，有根有叶，叶片背面产生孢子。孢子落地后不再像种子那样带着营养包，它几乎没有储备，只能自己找地方发芽。</p>
+<p>第二段是配子体。孢子萌发后形成心形的小叶状体，叫原叶体。科普中国对蕨类生活史的描述提到，原叶体成熟后长出精子器和颈卵器。</p>
+<p>精子带纤毛，像一艘微型小船，靠一层薄水膜才能游动。这里说的是真事：精子确实在水里划动，去找卵细胞完成受精。卵细胞就是雌性生殖细胞。</p>
+<p>受精之后才有胚，胚再长成新的蕨。研究者观察过，多数原叶体在孢子体长出后不久就死去；少数类的原叶体能活 4 至 5 年，相当于一个孩子从小学读到三年级，这在蕨类里算长寿。</p>
+<p>这三步缺一不可：孢子体产孢子，原叶体在水膜里完成受精，胚长回孢子体。少了那层水，循环就断在这里。</p>
+<div class="fun-fact green"><div class="fun-fact-title">🔬 小知识</div><p>蕨类精子会游泳。这不是比喻，它真靠纤毛在水里划动，被颈卵器溢出的胶质吸引过去。</p></div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="蕨类叶片背面一排褐色孢子囊群，孢子散出后落到湿土上，长出心形原叶体并有精子游向卵细胞" class="dino-image">
+            <div class="image-caption">孢子要先长成原叶体，再借一层水膜完成受精。</div>
+        </div>
+
+        <h2>第四章 种子出现后，蕨类把舞台让了出去</h2>
+<p>到距今 2.7 亿年至 6500 万年间，蕨类在恐龙时代盛极一时。中国科学院武汉植物园的资料这样描述它们的鼎盛期。</p>
+<p>后来气候转向干燥。科普中国的资料解释，蕨类受精离不开水，孢子也没有保护壳；裸子植物的受精不需要水，胚在母体内发育成种子，遇到不利条件可以休眠等待。</p>
+<p>在干燥环境里，谁不挑水，谁就占优势。蕨类逐步退出舞台中央。今天全球蕨类约 1.2 万种，我国约有 2600 余种；不同名录的统计数字略有出入，这是分类系统差异造成的。</p>
+<p>桫椤常被叫作活化石，但这个说法并不准确。来自化石和分子系统学的证据显示，桫椤科的祖先出现在约 1.45 亿年前的侏罗纪晚期。它只是现存最高大的蕨类，并不是恐龙森林的霸主。</p>
+<div class="fun-fact orange"><div class="fun-fact-title">🦕 小知识</div><p>比桫椤更老的蕨类近亲在 3.5 亿年前就能长到三四十米高。桫椤的 8 米，在它们面前只是小个子。</p></div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="地层剖面里古代高大蕨类化石与现代桫椤并列，中间隔着清晰的岩层界线" class="dino-image">
+            <div class="image-caption">桫椤不是恐龙森林的霸主，它出现在侏罗纪晚期。</div>
+        </div>
+
+        <h2>第五章 离开阴湿，蕨类就活不成吗</h2>
+<p>蕨类的边界非常具体：受精要有水膜，孢子没有保护。这决定了绝大多数种类只能待在热带和亚热带的湿润林下。干燥、寒冷和强光，都是硬约束。</p>
+<p>桫椤为例。它的根系纤细入土浅，抗旱能力弱，适宜生长在海拔 260 至 1600 米的山地溪旁。成年株还会在周围 5 米范围内抑制幼株生长，更新并不容易。</p>
+<p>有些蕨类反过来利用了孢子。石松科的孢子粉在冶金工业里用作脱模剂；1958 年的商业统计显示，各地用蕨根淀粉做食品，为国家节约了大量粮食。蕨类不只是林下摆设。</p>
+<p>代价也真实存在。荷叶铁线蕨为中国特有，因生境破坏和过度采挖已处于极危，被列入国家一级保护野生植物名单。孢子繁殖的脆弱环节，一旦叠加人为干扰，种群很难补回来。</p>
+<p>还没解决的问题是：蕨类为什么能在侏罗纪之后的干燥化里留住这么多分支。不同研究对桫椤起源时间给出的数字相差上亿年，学界尚有争议。这正说明，一株不开花的植物，远没有看起来那么简单。</p>
+<div class="fun-fact"><div class="fun-fact-title">🧭 小知识</div><p>蕨类的孢子化石能帮地质工作者鉴定地层。微小的孢子，成了读地球历史的书签。</p></div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="干旱窗台上卷曲发黄的蕨类盆栽，与湿润森林里舒展的蕨类并排对比" class="dino-image">
+            <div class="image-caption">受精靠水这条老规矩，到今天仍限制着蕨类的地盘。</div>
+        </div>
+        
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        
+        <div class="quiz-section" data-quiz="2">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">桫椤能长到 8 米高，它靠什么把水送到树顶？</p>
+                <ul class="q-opts">
+                    <li data-k="A">像苔藓那样只贴着地表吸水</li>
+                    <li data-k="B">茎里的维管束和气生根</li>
+                    <li data-k="C">叶片直接把雨水存进木质树干</li>
+                    <li data-k="D">靠孢子每天从空中慢慢吸水</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：维管束负责运输，气生根从潮湿空气取水。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">蕨类的孢子落到湿土后，会先长成什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">一株带根的小蕨苗</li>
+                    <li data-k="B">一粒休眠的种子</li>
+                    <li data-k="C">心形的原叶体</li>
+                    <li data-k="D">一团褐色的孢子囊</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：孢子先萌发成原叶体，受精后才长出蕨。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">蕨类受精为什么离不开一层薄水膜？</p>
+                <ul class="q-opts">
+                    <li data-k="A">精子靠纤毛游向卵细胞</li>
+                    <li data-k="B">水能把孢子外壳完全溶开</li>
+                    <li data-k="C">叶子沾水才能好好进行光合作用</li>
+                    <li data-k="D">根泡在水里才长得出维管束</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：带纤毛的精子必须在水中游动才能完成受精。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">种子植物在干燥环境里胜过蕨类，关键在哪？</p>
+                <ul class="q-opts">
+                    <li data-k="A">种子比孢子的颜色深很多</li>
+                    <li data-k="B">种子植物体内没有维管束</li>
+                    <li data-k="C">孢子可以休眠几百年再发芽</li>
+                    <li data-k="D">受精不用水，胚受保护</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：种子摆脱了水膜限制，还能休眠等待好条件。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">关于桫椤，哪种说法更接近研究结论？</p>
+                <ul class="q-opts">
+                    <li data-k="A">它是恐龙时代森林里的霸主</li>
+                    <li data-k="B">祖先出现在侏罗纪晚期</li>
+                    <li data-k="C">它是全世界最古老的一种蕨类</li>
+                    <li data-k="D">它靠发达的深根来抵抗干旱</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：化石和分子证据指向约 1.45 亿年前，它也不是霸主。</p>
+                </details>
+            </div>
+        </div>
+
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢阅读！希望你学到了很多知识！</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本故事由 AI 助手小巴为小朋友精心制作 🚌</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
