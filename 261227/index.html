@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微生物的分类：不是亲戚，是同个头</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>微生物的分类：不是亲戚，是同个头</h1>
+            <p class="subtitle">2009 年，瓜德罗普岛的红树林里，一根 2 厘米长的白丝被带回实验室。五年后，测序结果揭开了它的身份。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="瓜德罗普岛红树林的腐烂落叶上，一根白色细丝状细菌与一枚硬币并列，肉眼可见" class="dino-image">
+            <div class="image-caption">2022 年发表的华丽硫珠菌，最长 2 厘米，刷新了人们对细菌大小的认知</div>
+        </div>
+
+        <h2>第一章 · 一根 2 厘米长的白丝，把分类表捅了个洞</h2>
+<p>2009 年，海洋生物学家奥利维耶·格罗斯在瓜德罗普岛的红树林里，看见一种白色细丝。奇怪的是，它们挂在腐烂树叶上，长约 1 厘米，最长能到 2 厘米。</p>
+<p>换算一下，差不多有一枚一元硬币那么宽。肉眼就能看见，根本不用显微镜。</p>
+<p>他花了 5 年才弄清它是什么。2022 年，《科学》杂志刊出论文：它属于细菌。细菌就是一类没有细胞核的单细胞生物。</p>
+<p>麻烦就出在这里。教科书说，细菌得用显微镜才看得见。所以这根白丝让分类学家为难。</p>
+<p>这篇要讲清两件事。一是「微生物」本来就不是按亲戚分的。二是真按亲缘分，科学家用的是一把分子尺子。</p>
+<div class="fun-fact"><div class="fun-fact-title">一根白丝里有多少份基因？</div>华丽硫珠菌不是一串细胞。整根 2 厘米长的细丝，只是一个细胞。研究者在里面数出超过 50 万个基因组拷贝，是普通细菌的几千倍。</div>
+
+        <h2>第二章 · 「微生物」是按个头凑起来的一桌</h2>
+<p>回到「微生物」这个名字，它是怎么凑起来的？1676 年，列文虎克用自制磨片看雨水，给英国皇家学会写信。他看见水里有许多会动的小东西，称它们为「小动物」。</p>
+<p>后来显微镜越来越好。人们在一滴水里找到杆菌、酵母菌、草履虫，还有很小的藻类。因为它们个头都小，就一起被叫作微生物。</p>
+<p>好比把全班同学按身高编成一组。个子相近，不等于他们是一家人。真实情况是，亲缘要看祖先和后代怎么一路传下来。</p>
+<p>草履虫和酵母菌都算微生物。可它们分家的时间，比人和松树分家还早。把大小当成血缘，学界早就不当成正式分类。</p>
+<p>更麻烦的是，个头这条线自己也会断。那根 2 厘米的白丝明明是细菌，一碰上「肉眼看不见」这条界，旧标准就失效了。</p>
+<div class="fun-fact pink"><div class="fun-fact-title">列文虎克磨了多少片？</div>他一生磨出 500 多块小镜片，放大约 200 到 300 倍。当时没有工厂能造这种镜头，全靠手工。</div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="显微镜视野里的一滴水，杆菌、酵母菌与草履虫挤在一起，体型相仿" class="dino-image">
+            <div class="image-caption">个头相近不代表亲缘相近，微生物是按大小凑起来的一桌</div>
+        </div>
+
+        <h2>第三章 · 一把分子尺子，把生命量成三个域</h2>
+<p>接着要问的是：不按个头，按什么分？先说这把尺子。1977 年，卡尔·Woese 和乔治·福克斯选了 16S rRNA。</p>
+<p>这把尺子好比一本每个细胞都抄过的家谱。真实情况是，它是核糖体的一部分，约 1500 个碱基长。所有细胞生物都有它，变化又慢，正好拿来比对。</p>
+<p>把不同生物的 16S rRNA 排在一起，他们发现一件怪事。产甲烷的那些「古细菌」，和普通细菌差得很远。</p>
+<p>1990 年，Woese 正式把有细胞的生命分成三个域。域，就是比「界」更大的分类层级。</p>
+<p>于是问题变成：这三个域各住着谁？</p>
+<p>第一种是细菌域。这类细胞没有核膜，遗传物质直接漂在细胞里。大肠杆菌属于这一域，身长约 2 微米。微米就是百万分之一米，相当于 500 个排成一行才够 1 毫米。</p>
+<p>第二种是古菌域。它们也没有核膜，看上去像细菌。可细胞膜和细胞里的机器更像真核生物。产甲烷菌属于这一域，有的能在 100 ℃ 以上的热泉里活。</p>
+<p>第三种是真核域。它们的遗传物质装进细胞核，细胞里还分出专门干活的隔间。酵母菌、草履虫、蘑菇都在这一域，人和松树也在。</p>
+<p>三个域排在一条树上，酵母菌挨着人，离大肠杆菌反倒更远。可见「都是小东西」不决定亲缘。决定亲缘的是谁和谁共享更近的祖先。</p>
+<div class="fun-fact green"><div class="fun-fact-title">古菌为什么叫「古」？</div>最初研究者以为，古菌只住在滚烫、缺氧的极端环境，像地球早期的老住户。后来在普通土壤和海水里也大量找到它们。名字留了下来，「古老」这个推测却没成立。</div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="生命树分成细菌域、古菌域、真核域三大分枝，真核枝上标出酵母菌与人" class="dino-image">
+            <div class="image-caption">16S rRNA 这把分子尺子，把有细胞的生命量成三个域</div>
+        </div>
+
+        <h2>第四章 · 真核里的两支，还有一个进不了表</h2>
+<p>显微镜下常见的微生物，大半落在真核域。其中一支是真菌。</p>
+<p>酵母菌、青霉都属真菌，细胞壁含几丁质，靠吸收现成的养分过日子。研究者已描述约 15 万种真菌，估计总数还要多得多。</p>
+<p>另一支叫原生生物。草履虫、变形虫都在这一支。它们有细胞核，却既不是动物，也不是植物，更不是真菌。</p>
+<p>这个「剩下的那一类」的说法，本来就是为了方便。两支吃饭的方式也不一样。</p>
+<p>真菌把消化酶排到体外，把食物化开再吸进去。消化酶就是帮着拆解食物的大分子。草履虫则靠纤毛摆动，把食物卷进细胞里。</p>
+<p>还有一类常被一起提起，却进不了三域：病毒。病毒没有细胞，只有蛋白质外壳和一段遗传物质。蛋白质就是构成外壳和身体的那类分子。</p>
+<p>病毒的直径多在 20 到 300 纳米，相当于把细菌再缩小几十到上百倍。纳米就是十亿分之一米。</p>
+<p>病毒自己不能繁殖。它得钻进活细胞，借用里面的机器造出后代。</p>
+<p>三域分类的前提是，对象得有细胞。所以病毒不在树上。病毒算不算生命，学界至今没有共识。</p>
+<div class="fun-fact orange"><div class="fun-fact-title">一滴海水里有多少病毒？</div>研究者估计，每毫升海水里可能有上千万个病毒颗粒，大约是细菌数量的 10 倍。它们大多感染微生物，悄悄改写着海里的物质循环。</div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="一个病毒颗粒贴近细胞并把遗传物质注入，细胞外还有几个病毒悬浮" class="dino-image">
+            <div class="image-caption">病毒没有细胞，借活细胞繁殖，因此进不了三域生命树</div>
+        </div>
+
+        <h2>第五章 · 这张表还差得很远</h2>
+<p>三域系统听着齐整，可摆在实验室里，能养活的微生物少得可怜。研究者估计，超过 99% 的微生物物种还没被培养出来。这个比例只是估算，不同环境差别不小。</p>
+<p>没法养，就难在显微镜下看形态，更没法给它起名字。于是近二十年兴起的宏基因组测序绕开了这一步。它直接从海水或土里提 DNA，一段段读出来，再拼回接近完整的基因组。</p>
+<p>读出来的序列里，大量分支和已知生物对不上。研究者把这些叫「微生物暗物质」。真实情况是，它们只是还没被培养、还没归类的类群。</p>
+<p>把大小当分类标准，遇到华丽硫珠菌就不成立。它的 DNA 被膜囊包着，这件事过去只见于真核生物。</p>
+<p>它为什么能长到 2 厘米，这些膜囊到底怎么帮上忙，目前还没完全弄清。往后要补的，是直接从环境基因组给未知类群定位，以及弄清病毒在生命史上站在哪一侧。想顺着看，可以查细菌基因组数据库 GTDB 怎么给未培养类群排位。</p>
+<div class="fun-fact"><div class="fun-fact-title">99% 是怎么估出来的？</div>把环境里直接数出的细胞数，和实验室里能养出的种类对照，再用基因序列聚类推算。三条路子得到的数不完全一样，所以只能说「超过」。</div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="土壤与海水中的微生物暗物质，点状发光的不知名形态散布在暗处" class="dino-image">
+            <div class="image-caption">超过 99% 的微生物尚未被培养，分类表还有大片空白</div>
+        </div>
+        
+        <div class="quiz-section" data-quiz="2">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">为什么生物学家说「微生物」不是一个按亲缘划分的类别？</p>
+                <ul class="q-opts">
+                    <li data-k="A">因为所有微生物都没有细胞核</li>
+                    <li data-k="B">按个头归并，成员亲缘差很远</li>
+                    <li data-k="C">因为微生物的体积总比病毒大</li>
+                    <li data-k="D">因为微生物都只住在土壤和水里</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：细菌、酵母菌、草履虫只是都小，祖先相隔很远。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">1977 年，Woese 凭什么发现古菌和细菌不是同一支？</p>
+                <ul class="q-opts">
+                    <li data-k="A">比较细胞直径的具体数值</li>
+                    <li data-k="B">比较细胞壁所含色素的种类与颜色</li>
+                    <li data-k="C">比较能否靠鞭毛自行游动</li>
+                    <li data-k="D">比对 16S rRNA 序列</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：这段核糖体 RNA 变化慢，适合用来比较亲缘远近。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">把酵母菌跟人比、再跟大肠杆菌比，哪一对亲缘更近？</p>
+                <ul class="q-opts">
+                    <li data-k="A">同属真核域，和人的亲缘明显更近</li>
+                    <li data-k="B">同是单细胞，和大肠杆菌更近</li>
+                    <li data-k="C">都能发酵，三个域一样近</li>
+                    <li data-k="D">分属三个域，谈不上谁更近</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：酵母菌和人都属真核域，大肠杆菌属细菌域。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">病毒为什么没有被放进三域生命树里？</p>
+                <ul class="q-opts">
+                    <li data-k="A">因为病毒比细菌还要小很多</li>
+                    <li data-k="B">因为病毒只能在海水里找到</li>
+                    <li data-k="C">没有细胞，要借活细胞繁殖</li>
+                    <li data-k="D">病毒的遗传物质都不是 DNA</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：三域只分有细胞的生命，病毒没有细胞结构。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">华丽硫珠菌最有力地推翻了哪一条旧认识？</p>
+                <ul class="q-opts">
+                    <li data-k="A">细菌都需要氧气才能存活</li>
+                    <li data-k="B">细菌一定小到肉眼看不见</li>
+                    <li data-k="C">细菌不能生活在海水里</li>
+                    <li data-k="D">细菌都没有遗传物质</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：它最长可达 2 厘米，不用显微镜就能看见。</p>
+                </details>
+            </div>
+        </div>
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢阅读！希望你学到了很多知识！</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本故事由 AI 助手小巴为小朋友精心制作 🚌</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
