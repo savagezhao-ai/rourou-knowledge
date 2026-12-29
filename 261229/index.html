@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>细颗粒物浓度一样，中美打分却不同</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>细颗粒物浓度一样，中美打分却不同</h1>
+            <p class="subtitle">同样每立方米35微克细颗粒物（PM2.5），中国报优，美国却给99分，分数越高越差。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="两个孩子各拿一把刻度间距不同的大尺子测量同一团灰色颗粒云，一人举绿色圆牌，一人举黄色圆牌" class="dino-image">
+            <div class="image-caption">同样一团细颗粒物，用中国尺子量出绿色「优」，用美国尺子量出黄色「中等」，差别在尺子上。</div>
+        </div>
+
+        <h2>第一章 · 同一口空气，两种打分颜色</h2>
+<p>2026年3月的一天，北京某条街旁监测站测到细颗粒物浓度35微克每立方米。浓度就是每1立方米空气里的颗粒质量。</p>
+<p>两台手机收到同一组数。但一台亮绿色，另一台却亮黄色。</p>
+<p>差别不在空气，在打分尺子。</p>
+<p>PM2.5（细颗粒物）直径上限是2.5微米，微米就是百万分之一米。一根头发丝的宽度，相当于二三十颗细颗粒并排。</p>
+<p>但两台手机给的标签并不一样。</p>
+<p>同样35微克日均浓度，中国给50分。颜色是绿色「优」。美国环保署（EPA，就是美国的联邦环境机构）却给99分。美国把这档叫作「中等」，用黄色。</p>
+<p>分差的原因，是警戒线画在不同位置。真实空气里的颗粒并没有增减。判断脏不脏先看浓度，空气质量指数（AQI，就是空气好坏的分数）要结合尺子看。</p>
+<p>本文对比统一用24小时平均浓度。手机实时分另用1小时均值计算。对齐时段，分数才比得公平。</p>
+<div class="fun-fact pink"><div class="fun-fact-title">趣味知识框 · 为什么这么小的颗粒值得单独管</div>直径2.5微米以下的颗粒还不到头发丝宽度的几十分之一。它们能越过鼻腔和喉咙的阻挡，一路钻进肺泡深处。颗粒物里附着的化学成分还可能刺激呼吸道，所以环保标准把它当成重点盯防对象。</div>
+
+        <h2>第二章 · 六个单项分怎么合成一个总分</h2>
+<p>接着上一章往下拆，总分由六项污染物合成。所以生态环境部2026年的规定统计了6个指标。细颗粒物和可吸入颗粒物占两项，四种气体占另外四项。</p>
+<p>可吸入颗粒物就是直径不超过10微米的较大颗粒。四种气体指二氧化硫、二氧化氮、一氧化碳和臭氧。</p>
+<p>臭氧按最浓的8小时均值打分，其余按24小时均值。</p>
+<p>现行表里，细颗粒物日均35微克对应50分。60微克对应100分。</p>
+<p>115微克对应150分，150微克对应200分。</p>
+<p>浓度变成总分要走三道固定工序。下面按计算顺序逐一看。</p>
+<p>第一步，给每种污染物单独算分。单项分就是单个污染物的分指数。先查区间再按直线比例算，好比一段一个坡度的斜坡。</p>
+<p>第二步，单项分向上进位取整数。算出50.1分也要进到51分。比如旧表算出87.5分，报出来就是88分。</p>
+<p>第三步，挑出六个单项分里最高的。臭氧120分、细颗粒物60分时总分就是120分。最高项叫首要污染物，相当于最拉后腿的一科。</p>
+<p>因为总分只取最高项，细颗粒物浓度不高时，空气质量指数总分也可能破百。</p>
+<p>夏天午后臭氧浓，常常由臭氧把分数顶上去。</p>
+<div class="fun-fact"><div class="fun-fact-title">趣味知识框 · 为什么空气分数不能取平均</div>把六种污染物的分数平均一下听起来很公平，却可能掩盖危险。假设细颗粒物已经呛人到150分，另外五项都在20分左右，一平均只剩四十来分，手机反而会显示绿色优级。取最大值就是为了不让最严重的那个短板被平均掉。</div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="未来感的透明空气分拣机里有六条不同颜色的管道汇入，顶部的指针只有最高的一根亮起" class="dino-image">
+            <div class="image-caption">六种污染物各自算出单项分再取最高值，空气质量指数只跟着最强的那一项走。</div>
+        </div>
+
+        <h2>第三章 · 中国两版尺子改了哪一格刻度</h2>
+<p>回到「优」和「良」，新国标已在2026年3月1日实施。生态环境部与市场监管总局2月联合发布，2012年版同时废止。</p>
+<p>二级限值就是人群活动场所要达的硬指标。</p>
+<p>旧版年均限值35微克，24小时限值75微克。</p>
+<p>一级限值只管国家公园等保护区。它不是普通街道的标准。2031年起一级年均才降到10微克，24小时降到25微克。所以拿一级线要求普通马路并不合适。</p>
+<p>过渡期就是留给各地达标的缓冲时间。它从2026年3月1日持续到2030年底。过渡期二级年均限值30微克，24小时限值60微克。</p>
+<p>2031年1月1日起执行正式限值。日常二级年均25微克，24小时50微克。换算一下，年均比现在再降约六分之一。</p>
+
+<table style="width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;line-height:1.6;">
+  <thead><tr>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">中国二级限值版本</th>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">适用时间</th>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">年均（微克）</th>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">24小时（微克）</th>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">年均倍数</th>
+  </tr></thead>
+  <tbody>
+    <tr style="background:#f8f9fa"><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">2012旧版（已废止）</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">2016年至2026年2月</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">35</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">75</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">美国年均的3.9倍</td></tr>
+    <tr><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;"><b>2026版·过渡期（现行）</b></td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">2026.3.1至2030年底</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;"><b>30</b></td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;"><b>60</b></td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;"><b>3.3倍</b></td></tr>
+    <tr style="background:#f8f9fa"><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">2026版·正式限值</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">2031年1月1日起</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">25</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">50</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">2.8倍</td></tr>
+  </tbody>
+</table>
+<p>细看打分表有个易错点：「优」线没动，50分顶格仍是35微克。变的是100分那格，它跟着日均二级限值走。</p>
+<p>旧表100分在75微克，新表100分挪到了60微克。</p>
+<p>因此不超过35微克仍是绿色优级，超过35微克到60微克是黄色良级。在35到60微克这段里，每涨1微克加的分数比过去多。好比50分台阶缩短了一截，真实就是这段坡度变陡了。</p>
+<p>因为「良」顶格从75降到60，65微克会变颜色。旧表给88分，属于良级。新表里65越过60关口，向上取整成105分轻度污染。</p>
+<p>因为全国空气十年改善明显，官方报告统计了新变化。生态环境部2026年报告记录年均值从68微克降到28微克。对照2013年到2025年，降幅约59%。但报告也指出约60%的城市仍高于25微克。</p>
+<p>新国标收严分两步：第一步执行现行过渡值，年均30微克、24小时60微克。</p>
+<p>第二步从2031年起执行正式值，年均25微克、24小时50微克。2031年后打分表会不会微调还不确定，要看官方后续衔接文件。</p>
+<div class="fun-fact green"><div class="fun-fact-title">趣味知识框 · 六种污染物为什么五个降了它没降</div>生态环境部2026年2月的发布记录提到，过去五年六项主要污染物里五项下降，只有臭氧浓度跟十四五初期基本持平。臭氧不是工厂直接排出来的成品，而是阳光一晒，氮氧化物和挥发性有机物在空气里反应生成的二次污染物。天气越热、太阳越猛，这种看不见的气体越容易冒出来。</div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="两台并排排列的未来颗粒滤网闸门，右边新闸门的网眼明显更密，拦住更多细小灰点" class="dino-image">
+            <div class="image-caption">两把滤网像新旧两版标准，新滤网眼更密、拦下更多细颗粒，对应过渡期和正式限值逐步收严。</div>
+        </div>
+
+        <h2>第四章 · 和美国尺子并排对账差在哪</h2>
+<p>前面比的是中国新旧尺子，现在拉美国来比。美国环保署2024年的报告定了新线。年均限值定为9.0微克，比过去收严。</p>
+<p>美国24小时限值仍是35微克，没跟着降。年均达标看连续3年平均，日均看第98百分位再取3年均值。百分位就是日浓度排队切一刀的位置。</p>
+<p>美国的日均限值线是24小时35微克。这只是简化说法，相当于一年约7天浓度超过这条线。</p>
+<p>真实判定要看24小时浓度第98百分位，再把连续3年结果平均。具体算法由官方附录公式统一计算。</p>
+<p>所以拿单日沙尘暴峰值去对日均限值判超标，从一开始就不成立。</p>
+<p>拿年均限值直接相除，差距很直观。</p>
+<p>现行30微克约是美国3.3倍。</p>
+<p>旧版35微克约是3.9倍，2031年的25微克约是2.8倍。</p>
+<p>日均限值也一样，60微克约是美国35微克的1.7倍。50分那一格反差最大，因为中国画在35微克，美国画在9.0微克。</p>
+
+<table style="width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;line-height:1.6;">
+  <thead><tr>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">24小时浓度（微克）</th>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">中国现行打分与等级</th>
+    <th style="background:#2d3436;color:#ffffff;padding:10px 8px;border:1px solid #2d3436;text-align:center;">美国现行打分与等级</th>
+  </tr></thead>
+  <tbody>
+    <tr style="background:#f8f9fa"><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">9</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">13分（绿，优）</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">50分（绿，好）</td></tr>
+    <tr><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;"><b>35</b></td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;"><b>50分（绿，优）</b></td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;"><b>99分（黄，中等）</b></td></tr>
+    <tr style="background:#f8f9fa"><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">40</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">60分（黄，良）</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">112分（橙，敏感人群不健康）</td></tr>
+    <tr><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">60</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">100分（黄，良）</td><td style="padding:10px 8px;border:1px solid #dfe6e9;text-align:center;">154分（红，不健康）</td></tr>
+  </tbody>
+</table>
+<p>35微克时中国报优美国报中等，这就是两尺分歧。40微克时中国60分良级，美国112分橙色。到60微克中国刚踩100分良线，美国已给154分红色。</p>
+<p>美国尺子更严，主要是对低浓度风险更早亮灯。世界卫生组织2021年指南（WHO，就是联合国健康机构）给了年均5微克指导值。它只是指导值不是法律限值，却指明了收严方向。</p>
+<div style="margin:26px 0;background:#fdfdf8;border-radius:16px;padding:12px 6px;border:1px solid #eef0f2;">
+<svg viewBox="0 0 760 520" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四个标准版本的细颗粒物年均浓度限值横向条形对比图">
+  <rect x="0" y="0" width="760" height="520" rx="12" fill="#fdfdf8"/>
+  <rect x="14" y="17" width="14" height="14" fill="#ffffff" stroke="#2d3436" stroke-width="1"/>
+  <text x="36" y="30" font-size="15" fill="#2d3436">读图顺序：先读下面五条约定（＝代表样式对应的标准），再看横条长短。</text>
+  <rect x="14" y="45" width="26" height="14" fill="#2b6cb0"/>
+  <text x="48" y="57" font-size="15" fill="#2d3436">蓝色横条＝美国现行标准，色条最短代表年均限值最严。</text>
+  <rect x="14" y="73" width="26" height="14" fill="#2f855a"/>
+  <text x="48" y="85" font-size="15" fill="#2d3436">绿色横条＝中国2031年正式限值，色条变短代表限值收严。</text>
+  <rect x="14" y="101" width="26" height="14" fill="#dd6b20"/>
+  <text x="48" y="113" font-size="15" fill="#2d3436">橙色横条＝中国现行过渡期二级限值，就是现在日常执行的标准。</text>
+  <rect x="14" y="129" width="26" height="14" fill="#4a5568"/>
+  <text x="48" y="141" font-size="15" fill="#2d3436">深灰横条＝中国2012旧版限值（已废止）；红线＝美国年均限值9微克处。</text>
+  <text x="20" y="182" font-size="19" font-weight="bold" fill="#2d3436">细颗粒物年均限值四把尺子对账：条越短，允许的空气颗粒越少</text>
+  <text x="20" y="210" font-size="14" fill="#2d3436">括号外是年均限值，括号内是24小时限值，单位均为微克每立方米（1微克是一百万分之一克）。</text>
+  <line x1="190" y1="228" x2="190" y2="466" stroke="#2d3436" stroke-width="1.5"/>
+  <text x="20" y="262" font-size="17" font-weight="bold" fill="#2d3436">美国现行</text>
+  <rect x="190" y="240" width="108" height="34" rx="4" fill="#2b6cb0"/>
+  <text x="308" y="263" font-size="17" font-weight="bold" fill="#2d3436">9（35）</text>
+  <text x="20" y="322" font-size="17" font-weight="bold" fill="#2d3436">中国2031正式</text>
+  <rect x="190" y="300" width="300" height="34" rx="4" fill="#2f855a"/>
+  <text x="500" y="323" font-size="17" font-weight="bold" fill="#2d3436">25（50）</text>
+  <text x="20" y="382" font-size="17" font-weight="bold" fill="#2d3436">中国现行过渡</text>
+  <rect x="190" y="360" width="360" height="34" rx="4" fill="#dd6b20"/>
+  <text x="560" y="383" font-size="17" font-weight="bold" fill="#2d3436">30（60）</text>
+  <text x="20" y="442" font-size="17" font-weight="bold" fill="#2d3436">中国2012旧版</text>
+  <rect x="190" y="420" width="420" height="34" rx="4" fill="#4a5568"/>
+  <text x="620" y="443" font-size="17" font-weight="bold" fill="#2d3436">35（75）</text>
+  <line x1="298" y1="226" x2="298" y2="466" stroke="#c53030" stroke-width="3"/>
+  <text x="20" y="502" font-size="15" font-weight="bold" fill="#2d3436">一句话总结：美国年均9微克最严，中国过渡年均30微克约是它的3.3倍，2031年正式值约是它的2.8倍。</text>
+</svg>
+</div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="两条平行的浅色跑道一上一下排列，同样大小的灰色小球在上方跑道滚向绿区，在下方跑道停在黄色地面" class="dino-image">
+            <div class="image-caption">同样的颗粒像同一组小球跑上两条跑道，中国的尺子让球停在绿区，美国的尺子却停在黄区。</div>
+        </div>
+
+        <h2>第五章 · 不同尺子为什么报出不同的数</h2>
+<p>前面比完刻度，再看测出来的数为何也不同。中美参比方法都是滤膜称重，参比方法就是裁判用的基准秤。让颗粒留在滤膜上，再称膜的增重。</p>
+<p>日常手机实时分多来自自动监测仪。国控点位常用贝塔射线吸收法。</p>
+<p>贝塔射线吸收法就是让电子流穿过滤带。颗粒越多挡掉的射线越多，仪器就按这个差值推算重量。</p>
+<p>有个前提容易传歪：中美算细颗粒物浓度时，除以的都是实际抽进机器的空气体积。所以冷热胀缩本身，不是两国标准故意设的不同规则。</p>
+<p>为了检验小仪器准不准，清华大学团队做了比对。2023年《环境科学研究》论文统计了1年记录。结果高湿时误差中位数超19微克，以偏高为主。</p>
+<p>比对记录的最大相对偏差，从偏低22.7%到高出67%。也就是同一场污染，有的机器偏低两成多，有的偏高六成多。</p>
+<p>下面三类差别各作用在不同环节上。有的影响考核算法，有的影响自动站滤膜，有的只影响家用小盒子。</p>
+<p>第一种差别来自统计口径，美国年均取连续3年的平均值。日均取全年从低到高排第98%处的浓度再平均，中国按年度考核。百分位就是排队切一刀，允许少数极端天超线。因此拿单日峰值硬比多年限值不公平。</p>
+<p>第二种差别来自水汽，指的是滤膜上留多少水分的差别。网传「中国全烘干、美国全湿」并不可靠，中国自动站会动态加热除湿。美国参比滤膜则在20℃到23℃、30%到40%湿度房间放至少24小时。加热赶走易挥发物而滤膜留结合水，脱水不同读数就有偏差。</p>
+<p>第三种差别来自激光家用仪：它数颗粒再猜重量。散射就是光被颗粒弹开，机器按光点强弱估大小。重量随直径立方放大，直径差2倍重量就差8倍。高湿吸水把水分算成重量会高估，炭黑挡光或超细漏数又会低估。</p>
+<p>把统计口径、水汽和激光算法合看，数字不能直接判对错。研究提到传感器稳定期一般6个月，之后漂移误差可能变大。</p>
+<p>家里小仪器适合看趋势，比如开净化器半小时后看降幅。</p>
+<p>降幅就是净化效果的直观参考，绝对值建议对照官方站。</p>
+<p>还没解决的问题是臭氧。生态环境部2026年2月记录显示，五项污染物下降而臭氧持平。本轮未收严臭氧限值。原始数据可查生态环境部官网标准文本，也可查美国环保署网站历史统计。</p>
+<div class="fun-fact orange"><div class="fun-fact-title">趣味知识框 · 在家里怎么把检测仪用得更明白</div>1. 别放在加湿器出风口、厨房蒸汽口或窗户正下方，先挪到离墙半米远的桌面。<br>2. 想看净化器有没有用，记下开机前读数，关紧门窗开30分钟后再比，降幅比单次绝对值更说明问题。<br>3. 大雾或回南天里读数偏高，先想想颗粒是不是吸了水，而不是急着断定楼下有工厂偷排。</div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="窗台上放着一台白色家用空气检测仪，旁边加湿器飘出的白色水雾正飘向检测仪的圆形进风口" class="dino-image">
+            <div class="image-caption">家用检测仪遇上潮湿水汽容易把水分算进重量，高湿天里的读数常会虚高。</div>
+        </div>
+        
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="quiz-section" data-quiz="2">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">PM2.5里的2.5微米指的是什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">颗粒能在空中连续飘浮2.5天的时间长度</li>
+                    <li data-k="B">颗粒直径不超过2.5微米的尺寸上限</li>
+                    <li data-k="C">每立方米空气里颗粒总重量是2.5微克</li>
+                    <li data-k="D">全年只有2.5天的细颗粒物浓度会超标</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：2.5微米说的是颗粒直径大小，不是停留天数、重量或超标天数。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">某天细颗粒物分指数60分，臭氧分指数120分，当天空气质量指数是多少？</p>
+                <ul class="q-opts">
+                    <li data-k="A">60分，因为细颗粒物对肺的伤害更大</li>
+                    <li data-k="B">90分，把各污染物的分数求平均</li>
+                    <li data-k="C">180分，把两项污染物的分指数相加</li>
+                    <li data-k="D">120分，取六个单项分里的最高值</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：规则是取六个单项分里最大的那个，所以臭氧的120分决定总分。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">现在处于新国标过渡期，日常居住区细颗粒物24小时二级限值是多少？</p>
+                <ul class="q-opts">
+                    <li data-k="A">60微克每立方米，对应100分</li>
+                    <li data-k="B">75微克每立方米，对应100分</li>
+                    <li data-k="C">35微克每立方米，对应50分</li>
+                    <li data-k="D">25微克每立方米，对应50分</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：过渡期二级24小时限值是60，旧表的75已废止，25是2031年起的正式限值。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">日均浓度同为35微克每立方米时，中美按现行打分表会给出什么结果？</p>
+                <ul class="q-opts">
+                    <li data-k="A">中国优美国优两边都一样</li>
+                    <li data-k="B">中国中等美国优刚好反过来</li>
+                    <li data-k="C">中国报优美国报中等</li>
+                    <li data-k="D">两边都是100分都报良级</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：35微克在中国是50分优，在美国是99分中等，差在50分线画的位置不同。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">大雾天把家用激光检测仪放在加湿器旁边，读数突然翻倍，最可能的原因是什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">潮湿空气把灰尘颗粒全部冲刷落到了地面</li>
+                    <li data-k="B">颗粒吸水变胖，水分被当成灰尘重量</li>
+                    <li data-k="C">加湿器把激光发射管烧坏只剩强光</li>
+                    <li data-k="D">加湿器喷出的白雾本身就是灰尘</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：高湿下颗粒吸水膨胀、散射光增强，机器把水汽也算进了颗粒重量，所以容易虚高。</p>
+                </details>
+            </div>
+        </div>
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢阅读，愿你今天看到的空气数字都有了来路。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本文参考生态环境部2026年标准文本与美国EPA公开规则整理</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
