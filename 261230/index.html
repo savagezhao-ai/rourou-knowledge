@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乌鸦不讨喜，干的却是清场活</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>乌鸦不讨喜，干的却是清场活</h1>
+            <p class="subtitle">在北京师范大学，冬季夜宿的乌鸦最多聚过12000只；招人嫌的乌鸦也会和别的食腐动物一起，搬走大半实验鼠尸。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="冬日傍晚黑色乌鸦聚在杨树枝头张嘴叫，树下三四个穿冬衣的行人缩脖绕开地面白色鸟粪" class="dino-image">
+            <div class="image-caption">黑色的乌鸦傍晚聚在树梢大声叫，人绕着鸟粪走，很少想到它们也会吃腐肉清场。</div>
+        </div>
+
+        <h2>第一章 · 名声那么差，乌鸦到底招人嫌在哪</h2>
+<p>2024年冬天的一个傍晚，北京师范大学周边的人行道挤满了赶路的人。头顶却落满黑色的乌鸦，路上的白点全是鸟粪。</p>
+<p>但很多人不知道，这种鸟在唐朝曾是报喜的吉鸟。同一只鸟，古人欢迎它落在屋顶，今天的人见了却皱眉。</p>
+<p>乌鸦招人嫌，先看外表和叫声就明白几分。它一身黑羽毛，在暮色里显得阴沉。叫声粗哑刺耳，夜里听来不舒服。</p>
+<p>乌鸦最让人反感的是食腐，食腐就是吃动物死后留下的尸体。它偏偏爱往动物尸体旁凑。</p>
+<p>乌鸦眼尖，在高处盘旋就能发现地上的死物。它还会跟着别的乌鸦聚过去，转眼就是黑压压一群。</p>
+<p>人看见鸦群围着死兽，容易把先到场的乌鸦当成招灾的祸首。乌鸦就像事故现场的常客，出现在场不等于闯了祸。</p>
+<p>真实情况是乌鸦被尸体引来清场，并不是它制造了死亡。救护车常停在事故现场，看见救护车不等于它撞了人。</p>
+<p>本文要弄清乌鸦招人嫌的原因，也算清它替环境干的活。</p>
+<p>英国一项实验里，被清理的鼠尸平均轻了194克。换算一下，差不多相当于4个鸡蛋的重量。结果人常把清场者当成了灾祸本身。</p>
+<div class="fun-fact"><div class="fun-fact-title">名字里藏着一串亲戚</div>乌鸦不是单指一种鸟，而是鸦属近45种鸟的统称。常见的大嘴乌鸦体长约50厘米，翼展接近1米，展开的翅膀比家用雨伞还宽。</div>
+
+        <h2>第二章 · 从太阳神鸟到报丧鸟，形象怎么翻的车</h2>
+<p>回到两千多年前，乌鸦的名声一点也不差。古人把太阳黑斑想象成三足乌。三足乌就是神话里三条腿、住在太阳里驮日飞行的神鸟。</p>
+<p>东汉许慎写的《说文解字》，给乌鸦定了性。书里说乌是孝鸟。孝鸟就是讲究孝顺的鸟。</p>
+<p>东汉人推崇以孝治天下，乌鸦因此被捧得很高。到唐代，《酉阳杂俎》写着出门听见乌鸦在前头叫，多主喜事。</p>
+<p>唐代诗人张籍的诗里，半夜鸦啼竟被当成了好消息。那首《乌夜啼引》写的是吏人入狱，妻子听鸦啼以为丈夫快获赦。</p>
+<p>孝道里最出名的一笔，就是乌鸦反哺。反哺指的是小鸟长大后反过来喂年老的父母。</p>
+<p>《本草纲目》引古书说，幼鸟出生被母鸟喂60天。书里还说，小鸟长大后再反过来喂母亲60天。</p>
+<p>可现代研究者对照野外观察后，觉得这笔账很可能看反了。乌鸦雏鸟在巢里约被喂1个月才离巢。</p>
+<p>幼鸟绒毛蓬松，个头看着比亲鸟还壮实。古书把幼鸟乞食误看成了反哺。这种说法是研究者的推测，现代野外尚未证实乌鸦普遍会反哺。</p>
+<p>既然有反哺美名，怎么后来又变凶了？李时珍在《本草纲目》里记过一个差别。</p>
+<p>北方人喜欢听乌鸦叫、讨厌喜鹊叫，南方人的喜好却正好反过来。古书里写成北人喜鸦恶鹊，南人喜鹊恶鸦。</p>
+<p>南宋以后，文化重心进一步南移，南北观念碰撞加剧。辛弃疾写神鸦社鼓感叹故土沦陷。元代马致远写下枯藤老树昏鸦，把乌鸦放进荒凉的黄昏。</p>
+<p>战乱中遗体无人收拾，群鸦聚食的画面更让人心寒。结果乌鸦从太阳神鸟变成了凶兆代名词。文化投射就是人把自己的悲欢安到鸟身上。</p>
+<div class="fun-fact"><div class="fun-fact-title">改过年号的「神鸟」</div>三国时期吴国的孙权曾因为看见赤乌落在殿前，把年号改成「赤乌」。而明代《本草纲目》自己也写过，乌鸦分好几种，有的反哺、有的不反哺。</div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="雨夜城市巷口几只乌鸦围着地面死物聚食，远处撑伞行人停步张望" class="dino-image">
+            <div class="image-caption">霓虹雨夜里群鸦聚食，人看了心里发寒，便把清场的场面记成了凶兆。</div>
+        </div>
+
+        <h2>第三章 · 鸟粪和叫声惹人嫌，城市为啥还聚着上万只乌鸦</h2>
+<p>前面说的是名声怎么变坏，接着看城里的乌鸦。每年11月前后，北京城区会迎来大批过冬的乌鸦。它们一直住到来年3月，算下来约4个月。</p>
+<p>越冬的乌鸦白天飞出城找吃的，傍晚飞回城里树上过夜。城市留得住乌鸦，一大原因是暖和又安全。</p>
+<p>热岛效应就是城区建筑和路面白天存热、夜里比郊区暖和的现象。观测显示北京冬夜城区可比郊区高出3℃到5℃。暖和的树冠正好适合过夜。</p>
+<p>北京师范大学周边就是有名的夜宿点。据张正旺教授介绍，这里冬季最多时聚过12000只以上的乌鸦。野外清点飞动的鸟群难免有误差，所以这只是高峰记录。</p>
+<p>上万只鸟挤在一排排树上。清晨一起叫，夜里换枝头。鸟粪天天往车顶和人行道上落，居民嫌脏嫌吵很实在。</p>
+<p>白天城里垃圾清运干净，乌鸦就飞去城郊垃圾场和农田。傍晚再飞回城区，像上班族进城工作再回家。</p>
+<p>真实情况是垃圾密闭后城内残渣变少，乌鸦改走了固定路线。人的管理习惯，也在悄悄改变鸟的作息。</p>
+<p>乌鸦的脑子，是它在城市混得开的另一张底牌。2016年《美国国家科学院院刊》登过一项研究。学者一共数了28种鸟的大脑。</p>
+<p>研究发现鸦类的脑子只有约5克到20克，差不多一颗核桃重。里面的神经元却特别多。神经元就是大脑里传递和处理信息的细胞，细胞是组成身体的基本小单位。</p>
+<p>日本东北大学学者在仙台发现，小嘴乌鸦会借汽车压开硬核桃。乌鸦把核桃放到汽车车轮前，挑车慢时动手。</p>
+<p>核桃位置放偏了，乌鸦还会上前挪动几厘米。借车压核桃最早在1975年见于当地驾校。</p>
+<p>在仙台的定点记录里，21个月共记到43次借车开壳。约20年间，借车压核桃扩散到周边5公里半径。</p>
+<p>在太平洋岛屿上，生活着会加工工具的新喀里多尼亚乌鸦。2002年《科学》期刊报道过它的本事。它把树枝修成带钩小棍，伸进树洞钩虫。</p>
+<p>2014年又有团队测试新喀里多尼亚乌鸦，做了6组水位升降实验。结果它通过了4组，知道实心沉底石头好用，却搞不懂连通管绕路。</p>
+<p>所以乌鸦会学习解决问题但并非全能。聪明也让它干出招人烦的事。春天喂雏鸟时，它会掏别的鸟的蛋，平时也啄粮食。每窝通常产4枚到5枚蛋，育雏很费口粮。</p>
+<div class="fun-fact"><div class="fun-fact-title">认脸也是一把好手</div>野外研究记录显示，乌鸦能分辨人的面孔。如果有人常拿棍子驱赶它，它下次远远看见那个人就会先躲开。</div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="夜间城市路口红灯停车线前，一只乌鸦把褐色核桃放在汽车黑色轮胎正前方" class="dino-image">
+            <div class="image-caption">路灯亮起时，乌鸦把硬壳核桃放到汽车车轮前，借压路的车轮替自己打开晚餐。</div>
+        </div>
+
+        <h2>第四章 · 不只吃腐肉，乌鸦还给环境干了三件活</h2>
+<p>前面说了乌鸦一堆毛病，现在算算它的工作账。先问一个问题，动物死后留在野外的尸体靠谁搬走？</p>
+<p>吃腐肉的主力之一就是小嘴乌鸦，按食性分类时研究里常把它叫作腐食鸦。2016年英国埃克塞特大学团队放出了70个大鼠尸体。</p>
+<p>英国研究者给放出的鼠尸架好相机拍照，结果拍到来访的17种动物。总共记录113小时活动，其中94%的觅食时间是腐食鸦贡献的。</p>
+<p>英国团队后来又在3个城镇做了对照实验，对比开放和围网两组。对照实验就是一组让动物进来，一组用网隔开，共放63个鼠尸。</p>
+<p>开放组有食腐动物进出，尸体平均少了194克，换算一下相当于约4个鸡蛋重。因为被网子隔开的组动物进不去，鼠尸平均只少了14克。</p>
+<p>研究者估算约63%到72%的残骸被动物清走。所以动物搬走比自然腐烂快得多。现场干活的只有乌鸦、喜鹊和赤狐三种。</p>
+<p>清走尸体为什么能防病？尸体留在原地会先招苍蝇和老鼠。腐败组织里的细菌也会大量繁殖。</p>
+<p>细菌就是肉眼很难看清的微生物。它们在脏污处容易传播疾病。乌鸦先吃掉软肉，等于提前端走了部分病菌培养皿。</p>
+<p>把实验和野外观测合起来，乌鸦的好处可以拆成三件活。每件活有它的机制，也带着各自代价。</p>
+<p>第一种好处是清走腐肉。乌鸦先啄软肉，吃不完的叼走藏好。2016年实验里98%的吃食时间来自腐食鸦。代价是乌鸦体型中等，啃不动厚皮和大骨头。</p>
+<p>第二种好处是捕食害虫。乌鸦育雏时需要大量蛋白质。蛋白质就是动物长身体离不开的营养。2026年《生态学研究》论文记到大嘴乌鸦9月到10月在水田吃蝗虫。代价是它也会啄粮食和水果。</p>
+<p>第三种好处是顺带传种子。乌鸦吃不完就埋起来存着，能记住数百上千个藏点。漏藏的坚果埋进土，就有机会发芽长成苗。代价是大部分藏粮还是被它自己吃掉。</p>
+<p>把清走腐肉、捕食蝗虫和搬运种子放在一起看，没有一件是出于好心。因为鸟的直接目的是吃饱肚子，生态收益只是顺带结果。所以评价一种鸟不能只看它讨不讨喜。</p>
+<div class="fun-fact"><div class="fun-fact-title">先吃容易坏的</div>小嘴乌鸦藏粮还有先后顺序。它会优先吃掉容易变质的肉类，把能存放久的坚果留到后面，这样能减少食物发霉浪费。</div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="野外草地上并排两台实验平台，无网罩平台几只乌鸦啄食软肉，密网罩平台肉块完整" class="dino-image">
+            <div class="image-caption">没有网罩的平台上的软肉被乌鸦清走了，密网罩里的肉块却几乎没动。</div>
+        </div>
+
+        <h2>第五章 · 不当神鸟也不当害虫，怎么跟乌鸦划好边界</h2>
+<p>上面把好处说清了，这章把麻烦和边界摆上桌。乌鸦会掏其他小鸟的鸟蛋。它也啄食麦子、苹果和柿子。</p>
+<p>2026年日本一项野外研究还记录到，冬天乌鸦会吃果园里没摘净的苹果。所以发一块益鸟奖章并不准确。益鸟就是对人只有好处的鸟，乌鸦却是有功也有过。</p>
+<p>把乌鸦当害虫彻底消灭，也会连它搬走的腐肉一起丢掉。所以清场岗位不能随便找人替班。</p>
+<p>自然界处理大动物尸体的主力是兀鹫。兀鹫就是秃鹫这类体型庞大、胃酸很强的食腐猛禽。它能啃厚皮、处理大块骨，乌鸦却只能啄软肉。</p>
+<p>印度曾因兀鹫大量死亡，付出过沉重的公共卫生代价。从1990年代中后期起，兽药双氯芬酸毒死了大批兀鹫。</p>
+<p>双氯芬酸就是一种消炎止痛药。它残留在牛尸里，对兀鹫肾脏有致命毒性。十多年间当地三种兀鹫减少了90%以上。</p>
+<p>2008年一项经济学研究估算，兀鹫变少后流浪狗多了约700万只。推算的狗咬人事件多了约3800万次。狂犬病死亡也增加了近5万例。</p>
+<p>印度这笔账说明清场岗位一旦空缺代价很大。但请注意，这组代价属于兀鹫，不能直接算到乌鸦头上。</p>
+<p>乌鸦能清理中小型尸体，却替代不了兀鹫处理大牛大羊。就像小推车和重型卡车都能运货，但小推车装不下整车的砖。真实情况是清腐肉这道工序各有分工，谁也不能包打天下。</p>
+<p>吃腐肉的乌鸦也不等于自带消毒功能。鸟喙和爪子可能沾着病原体。病原体就是能引发疾病的微生物，乌鸦自身也会得禽流感。</p>
+<p>所以人不要投喂生肉，也不要徒手捡野外的死鸟。发现成片病死鸟，要报告林业或动物防疫部门。</p>
+<div style="text-align:center;margin:24px 0;">
+<svg viewBox="0 0 760 660" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;background:#ffffff;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+  <text x="380" y="28" text-anchor="middle" font-size="15" fill="#334155">读图顺序：先读紧随其后的五条图例约定（＝代表对应含义），再看三列卡片和底部边界条。</text>
+  <text x="380" y="52" text-anchor="middle" font-size="15" fill="#334155">蓝框＝乌鸦直接吃进肚子或搬走的东西，属于它的觅食行为。</text>
+  <text x="380" y="76" text-anchor="middle" font-size="15" fill="#334155">绿框＝环境顺带得到的好处，乌鸦本身并不知道自己在做好事。</text>
+  <text x="380" y="100" text-anchor="middle" font-size="15" fill="#334155">橙框＝人承受的麻烦或乌鸦带来的代价，评价时要一起算。</text>
+  <text x="380" y="124" text-anchor="middle" font-size="15" fill="#334155">灰色实线箭头＝因果指向，从乌鸦做的事指向带来的结果。</text>
+  <text x="380" y="148" text-anchor="middle" font-size="15" fill="#334155">底部浅黄条＝清场能力的边界，说明哪些活乌鸦替别人干不了。</text>
+  <text x="380" y="184" text-anchor="middle" font-size="21" font-weight="bold" fill="#1e293b">乌鸦的清场账本：三件日常行为带来的好处与代价</text>
+
+  <rect x="28" y="204" width="220" height="74" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="138" y="233" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">吃腐肉清场</text>
+  <text x="138" y="260" text-anchor="middle" font-size="16" fill="#1e293b">啄食软肉、叼走残骸</text>
+  <line x1="138" y1="280" x2="138" y2="306" stroke="#475569" stroke-width="3"/>
+  <polygon points="132,302 144,302 138,314" fill="#475569"/>
+
+  <rect x="28" y="316" width="220" height="96" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="138" y="344" text-anchor="middle" font-size="17" font-weight="bold" fill="#14532d">顺带的好处</text>
+  <text x="138" y="372" text-anchor="middle" font-size="16" fill="#1e293b">食腐动物一起清走</text>
+  <text x="138" y="396" text-anchor="middle" font-size="16" fill="#1e293b">鼠尸平均少了194克</text>
+
+  <rect x="28" y="426" width="220" height="80" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="138" y="454" text-anchor="middle" font-size="17" font-weight="bold" fill="#7c2d12">人的代价</text>
+  <text x="138" y="482" text-anchor="middle" font-size="16" fill="#1e293b">食腐画面让人联想到死亡</text>
+
+  <rect x="270" y="204" width="220" height="74" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="380" y="233" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">捕食与藏粮</text>
+  <text x="380" y="260" text-anchor="middle" font-size="16" fill="#1e293b">吃蝗虫、把坚果埋进土</text>
+  <line x1="380" y1="280" x2="380" y2="306" stroke="#475569" stroke-width="3"/>
+  <polygon points="374,302 386,302 380,314" fill="#475569"/>
+
+  <rect x="270" y="316" width="220" height="96" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="380" y="344" text-anchor="middle" font-size="17" font-weight="bold" fill="#14532d">顺带的好处</text>
+  <text x="380" y="372" text-anchor="middle" font-size="16" fill="#1e293b">田里少些害虫</text>
+  <text x="380" y="396" text-anchor="middle" font-size="16" fill="#1e293b">漏藏的种子可能发芽</text>
+
+  <rect x="270" y="426" width="220" height="80" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="380" y="454" text-anchor="middle" font-size="17" font-weight="bold" fill="#7c2d12">人的代价</text>
+  <text x="380" y="482" text-anchor="middle" font-size="16" fill="#1e293b">也啄粮食，春天掏别的鸟蛋</text>
+
+  <rect x="512" y="204" width="220" height="74" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="622" y="233" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">进城越冬</text>
+  <text x="622" y="260" text-anchor="middle" font-size="16" fill="#1e293b">聚在暖和的行道树上过夜</text>
+  <line x1="622" y1="280" x2="622" y2="306" stroke="#475569" stroke-width="3"/>
+  <polygon points="616,302 628,302 622,314" fill="#475569"/>
+
+  <rect x="512" y="316" width="220" height="96" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="622" y="344" text-anchor="middle" font-size="17" font-weight="bold" fill="#14532d">顺带的好处</text>
+  <text x="622" y="372" text-anchor="middle" font-size="16" fill="#1e293b">捡走部分露天残渣</text>
+  <text x="622" y="396" text-anchor="middle" font-size="16" fill="#1e293b">压小鼠等小动物数量</text>
+
+  <rect x="512" y="426" width="220" height="80" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="622" y="454" text-anchor="middle" font-size="17" font-weight="bold" fill="#7c2d12">人的代价</text>
+  <text x="622" y="482" text-anchor="middle" font-size="16" fill="#1e293b">鸟粪多、清晨叫声吵人</text>
+
+  <rect x="28" y="528" width="704" height="62" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="380" y="555" text-anchor="middle" font-size="16" font-weight="bold" fill="#713f12">清场边界：乌鸦只能啄软肉，替代不了兀鹫处理大动物尸体。</text>
+  <text x="380" y="578" text-anchor="middle" font-size="15" fill="#1e293b">病死动物和堆积垃圾也不能指望乌鸦全包，终究要靠人收运处理。</text>
+
+  <text x="380" y="626" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">一句话总结：乌鸦清腐肉、吃虫子是真的干活，吵闹掏蛋也是真代价，它是兼职清场者。</text>
+</svg>
+</div>
+<p>城市里减少人鸦冲突，靠管垃圾而不是跟鸟赌气。垃圾密闭收好且不主动投喂，就能少招乌鸦来翻食。</p>
+<p>夜宿鸦群怎么既安全又少扰民？这事还没解决所有小区的噪声和鸟粪问题。不同城市还在摸索办法。</p>
+<p>说到底，乌鸦既非神鸟也非灾星，它只是按生存规则找饭吃。未来值得观测的是，垃圾管得更严、林地变少后，城里鸦群规模会怎么变。目前这个长期趋势还不确定，需要多年实地记录。</p>
+<div class="fun-fact"><div class="fun-fact-title">想自己查原文</div>可以查英国埃克塞特大学2016年发表在《科学报告》上的食腐实验论文，或2014年新西兰奥克兰大学团队的水位实验论文。</div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="开阔荒地上几只体型庞大的兀鹫围着大型兽骸撕扯厚皮，旁边几只乌鸦只能在远处啄碎肉" class="dino-image">
+            <div class="image-caption">兀鹫能很快处理大动物尸体，乌鸦却只能啄软肉帮一部分忙，清场好处和鸟蛋麻烦都得算。</div>
+        </div>
+        
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="quiz-section" data-quiz="2">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">古人把乌鸦叫作「孝鸟」，文章认为这主要源于什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">幼鸟长大后每天喂老鸟六十天</li>
+                    <li data-k="B">古书把幼鸟乞食误看成了反哺</li>
+                    <li data-k="C">乌鸦会把粮食分给别的鸟类</li>
+                    <li data-k="D">乌鸦只捉害虫不吃粮食</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：现代研究者推测，古人把绒毛蓬松、个头显大的雏鸟张嘴乞食看成了反哺，现代野外观察尚未证实乌鸦普遍反哺。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">英国实验中围网隔开的对照组鼠尸只轻了十几克，说明什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">围网挡住了臭味往外扩散</li>
+                    <li data-k="B">围网里面温度太高把肉烘干了</li>
+                    <li data-k="C">网内鼠尸本来就压秤得多</li>
+                    <li data-k="D">动物搬走比自然腐烂快得多</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：两组尸体初始重量相同，对照组少的是缓慢自然损失，开放组多掉的分量主要是被食腐动物吃掉或搬走了。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">仙台乌鸦借车压核桃、新喀鸦丢石子升水位，合起来最能说明什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">乌鸦会学习解决问题但并非全能</li>
+                    <li data-k="B">乌鸦其实已经懂得全部物理规律</li>
+                    <li data-k="C">乌鸦只是碰巧撞上食物刚好掉落</li>
+                    <li data-k="D">所有乌鸦天生都会这套复杂办法</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：借车压核桃是学来并传播开的新本事，但水位实验6组只通过4组，说明聪明不等于全会。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">文章举印度兀鹫消失后流浪狗增多的例子，主要想说明什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">乌鸦比兀鹫更爱吃大动物尸体</li>
+                    <li data-k="B">只要保护乌鸦就能代替兀鹫</li>
+                    <li data-k="C">清场岗位一旦空缺代价很大</li>
+                    <li data-k="D">兀鹫是被乌鸦抢走食物赶走的</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：兀鹫减少是因为兽药毒杀而非乌鸦抢食，它说明专业清场岗位缺位的代价大，同时乌鸦也无法完全替代兀鹫。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">在小区里和乌鸦相处，下面哪种做法最合适？</p>
+                <ul class="q-opts">
+                    <li data-k="A">在阳台撒生肉喂它帮它过冬</li>
+                    <li data-k="B">垃圾密闭收好且不主动投喂</li>
+                    <li data-k="C">爬上树把它的巢挪到远处</li>
+                    <li data-k="D">夜里敲盆把整群乌鸦赶走</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：管好露天食物残渣能减少对居民区觅食的吸引，不投喂、不掏巢也能减少疾病传播和冲突。</p>
+                </details>
+            </div>
+        </div>
+
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢阅读，愿你下次听见树梢鸦叫时，能多想一层它正在干什么。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">资料来源：古籍原文、英国埃克塞特大学食腐实验、奥克兰大学水位实验等公开研究与记录</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
