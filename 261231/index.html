@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紫外线能杀菌，为啥也会伤眼</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>紫外线能杀菌，为啥也会伤眼</h1>
+            <p class="subtitle">2026年12月，上海一户人家的消毒柜亮起淡紫光；这道光能粘住细菌遗传链的碱基、卡住复制，直射人眼却可能让角膜受伤。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="傍晚居民厨房台面上关着门的银白色消毒柜，视窗里透出淡紫蓝色的光，里面摆着白色瓷碗和木筷" class="dino-image">
+            <div class="image-caption">消毒柜亮起淡紫蓝色的光，柜里的碗筷被紫外线照着，真正干活的杀菌光其实看不见。</div>
+        </div>
+
+        <h2>第一章 · 消毒柜里那道紫光，不烧火也能杀菌</h2>
+<p>2026年12月的一个傍晚，上海市一户人家的厨房响起提示音。消毒柜关紧门，里面亮起淡紫蓝色的光。紫外线就是人眼看不见的一段光，但柜里并没有点火。</p>
+<p>不少人以为紫外线把细菌烤死了，其实它并没有把细菌烧化。细菌就是微小的单细胞生物，细胞就是生物体最小的基本单元。</p>
+<p>隔着玻璃看到的淡紫光也不等于杀菌力。紫外线就像把细菌的繁殖说明书撕坏，真实情况就是细菌没法再生下一代。</p>
+<p>波长就是相邻两个波峰之间的距离，用来给不同波段的光排队。可见光波长约在400到700纳米之间，纳米就是十亿分之一米。</p>
+<p>紫外线按波长分成A、B、C三段，杀菌主力在C段。C段波长约100到280纳米，其中200到280纳米杀菌最强。</p>
+<p>紫外线A段波长约315到400纳米，主要负责让人晒黑。紫外线B段约280到315纳米，更容易把人晒红晒伤。</p>
+<p>太阳也发出C段紫外线，只是它几乎到不了地面。臭氧层就是高空里臭氧较多的大气层，臭氧是三个氧原子组成的气体分子。</p>
+<p>臭氧层把绝大部分C段紫外线拦在天上。所以家里的消毒柜得自己造光，接下来就看这道光怎么钻进细菌体内。</p>
+<div class="fun-fact">💡 隔着玻璃窗晒太阳杀菌快吗？普通玻璃能挡住绝大部分C段紫外线。所以隔着玻璃晒被子主要图干燥暖和，别指望照进来的那点长波光快速杀菌。</div>
+
+        <h2>第二章 · 光子撞进遗传链，细菌就没法复制下一代</h2>
+<p>前面说了杀菌主力是C段紫外线。这一章看紫外线怎么钻进细菌。</p>
+<p>细菌的遗传信息写在一条细长的链上。这条遗传链学名叫脱氧核糖核酸。</p>
+<p>遗传链就像一本记录繁殖步骤的说明书。真实情况就是链上排着四种碱基。</p>
+<p>光是一份一份发出的，光子就是光里最小的一份能量包。光子要起效，前提是先被分子吸收。这就是光化学第一定律，光没被吸收就不会起化学反应。</p>
+<p>C段紫外线很容易被遗传链吸收。吸收最强的波长约在265纳米。因为别的波段吸收少，所以亮不等于杀菌力强。</p>
+<p>碱基就是拼出遗传链的小积木。两块相邻的胸腺嘧啶吸收光子后，会粘成胸腺嘧啶二聚体。二聚体就是两个分子结成的连体块。</p>
+<p>粘连处就像拉链两个齿被胶水粘死。真实情况就是长链在那里弯折变形。负责抄写的酶爬到那里就会被卡住。</p>
+<p>酶就是加快化学反应的蛋白质。细菌分裂前要靠酶抄完遗传链。</p>
+<p>研究者估算一条链形成约100个粘连块。达到这个数细菌就基本失去繁殖能力。</p>
+<p>失去繁殖能力不等于当场化成灰。被照过的细菌外壳往往还完整。</p>
+<p>有些酶能把粘连块拆开。光复活就是靠紫外线A段或可见光帮忙的修复。</p>
+<p>能修复回来多少比例因菌种而异。修复比例是实验里要记录的变量。所以研究紫外线杀菌，不能只测照完那一秒。</p>
+
+<svg viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="紫外线卡住细菌遗传链复制三步图">
+  <rect x="0" y="0" width="760" height="540" rx="14" fill="#f8fafc"/>
+  <text x="20" y="24" font-size="14" fill="#334155">读图顺序：先读本行下方四条图例约定（＝代表对应含义），再按左中右三格从左往右读。</text>
+  <text x="20" y="46" font-size="14" fill="#4c1d95">紫色波浪箭头＝254纳米紫外线光子，就是光里最小的一份能量包，箭头指向处表示被吸收。</text>
+  <text x="20" y="68" font-size="14" fill="#1e3a8a">蓝色圆点双链＝细菌的遗传链（双螺旋长链），链上方块＝排列在链上的胸腺嘧啶碱基。</text>
+  <text x="20" y="90" font-size="14" fill="#9a3412">橙色粘连块＝胸腺嘧啶二聚体，意思是相邻两个碱基被光化学反应粘成了连体块。</text>
+  <text x="20" y="112" font-size="14" fill="#991b1b">红色叉号框＝抄写遗传链的酶被卡住停下，意思是细菌失去了复制下一代的能力。</text>
+
+  <!-- 三格卡片 -->
+  <rect x="20" y="130" width="225" height="330" rx="12" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="267" y="130" width="225" height="330" rx="12" fill="#ffffff" stroke="#fb923c" stroke-width="2"/>
+  <rect x="514" y="130" width="226" height="330" rx="12" fill="#ffffff" stroke="#f87171" stroke-width="2"/>
+
+  <text x="132" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#4c1d95">第一步 光子被吸收</text>
+  <text x="380" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#9a3412">第二步 碱基粘连成块</text>
+  <text x="627" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#991b1b">第三步 复制被卡住</text>
+
+  <!-- 格1：双链与光子 -->
+  <g stroke="#60a5fa" stroke-width="2">
+    <line x1="105" y1="200" x2="105" y2="340"/><line x1="160" y1="200" x2="160" y2="340"/>
+    <line x1="105" y1="220" x2="160" y2="220"/><line x1="105" y1="250" x2="160" y2="250"/>
+    <line x1="105" y1="280" x2="160" y2="280"/><line x1="105" y1="310" x2="160" y2="310"/>
+  </g>
+  <g fill="#2563eb">
+    <circle cx="105" cy="220" r="8"/><circle cx="160" cy="220" r="8"/>
+    <circle cx="105" cy="250" r="8"/><circle cx="160" cy="250" r="8"/>
+    <circle cx="105" cy="310" r="8"/><circle cx="160" cy="310" r="8"/>
+  </g>
+  <rect x="98" y="272" width="14" height="16" fill="#3b82f6"/>
+  <rect x="153" y="272" width="14" height="16" fill="#3b82f6"/>
+  <path d="M45,190 Q55,180 65,190 T85,190 T105,190 T125,190 T145,190 T165,190 T185,190 T205,190" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+  <path d="M132,195 L132,240" stroke="#8b5cf6" stroke-width="4" fill="none"/>
+  <polygon points="132,252 124,236 140,236" fill="#8b5cf6"/>
+  <text x="132" y="375" text-anchor="middle" font-size="15" fill="#1e293b">光子打在相邻碱基上</text>
+  <text x="132" y="400" text-anchor="middle" font-size="15" fill="#1e293b">光被吸收后才起反应</text>
+  <text x="132" y="438" text-anchor="middle" font-size="14" fill="#64748b">链条此刻还没断开</text>
+
+  <!-- 格2：橙色粘连 -->
+  <g stroke="#93c5fd" stroke-width="2">
+    <line x1="352" y1="200" x2="352" y2="340"/><line x1="407" y1="200" x2="407" y2="340"/>
+    <line x1="352" y1="220" x2="407" y2="220"/><line x1="352" y1="315" x2="407" y2="315"/>
+  </g>
+  <rect x="338" y="252" width="83" height="48" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+  <rect x="348" y="262" width="24" height="28" rx="4" fill="#f97316"/>
+  <rect x="387" y="262" width="24" height="28" rx="4" fill="#f97316"/>
+  <line x1="372" y1="276" x2="387" y2="276" stroke="#7c2d12" stroke-width="4"/>
+  <path d="M330,225 Q380,240 428,222" fill="none" stroke="#ea580c" stroke-width="2"/>
+  <text x="380" y="375" text-anchor="middle" font-size="15" fill="#1e293b">相邻碱基粘成二聚体</text>
+  <text x="380" y="400" text-anchor="middle" font-size="15" fill="#1e293b">长链在粘连处弯折</text>
+  <text x="380" y="438" text-anchor="middle" font-size="14" fill="#64748b">橙色块就是二聚体</text>
+
+  <!-- 格3：酶卡住 -->
+  <g stroke="#93c5fd" stroke-width="2">
+    <line x1="592" y1="250" x2="592" y2="340"/><line x1="647" y1="250" x2="647" y2="340"/>
+  </g>
+  <rect x="580" y="270" width="78" height="42" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+  <circle cx="560" cy="291" r="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+  <text x="560" y="287" text-anchor="middle" font-size="13" fill="#075985">复制酶</text>
+  <text x="560" y="303" text-anchor="middle" font-size="12" fill="#075985">爬到这里</text>
+  <circle cx="640" cy="210" r="26" fill="#ef4444"/>
+  <line x1="628" y1="198" x2="652" y2="222" stroke="#ffffff" stroke-width="5"/>
+  <line x1="652" y1="198" x2="628" y2="222" stroke="#ffffff" stroke-width="5"/>
+  <text x="627" y="375" text-anchor="middle" font-size="15" fill="#1e293b">酶爬不过粘连处停下</text>
+  <text x="627" y="400" text-anchor="middle" font-size="15" fill="#1e293b">说明书没法抄完</text>
+  <text x="627" y="438" text-anchor="middle" font-size="14" fill="#64748b">细菌不能繁殖下一代</text>
+
+  <text x="380" y="495" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">一句话总结：紫外线不是把细菌烧死，而是粘住遗传链上的碱基，让细菌没法复制下一代。</text>
+</svg>
+
+<div class="fun-fact">💡 地面没有C段紫外线，细菌怎么就没练出防C段的本事？因为亿万年里太阳C段都被臭氧层挡住，微生物很少遇到强C段直射。它们的修复本领对C段造成的密集粘连常常忙不过来。</div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="显微视角下两条蓝色双螺旋长链，中间两个橙色小球粘成一块，一颗带齿小圆球机器卡在橙色块旁" class="dino-image">
+            <div class="image-caption">光子撞进细菌的遗传链，把相邻碱基粘成二聚体，抄写遗传链的酶就被卡在半路。</div>
+        </div>
+
+        <h2>第三章 · 254纳米汞灯、发光二极管与222纳米远紫外</h2>
+<p>上一章说265纳米最容易被遗传链吸收。常见杀菌灯却发254纳米的光。</p>
+<p>两种波长只差11纳米，离吸收峰很近。所以杀菌效果依然很强。</p>
+<p>医院和水厂用了几十年的主力是低压汞蒸气灯管。灯管通电后，汞原子被电流激发发光。电流就是定向流动的电荷。</p>
+<p>汞灯最主要的输出在254纳米，占辐射能量的大头。辐射在这里指的是光向外放出的能量。人眼看到的紫蓝色只是少量可见光。</p>
+<p>普通玻璃会挡住C段紫外线。所以灯管外套得用石英玻璃。</p>
+<p>国家标准规定石英套管要有足够高的透射率。紫外线水消毒器每1毫米厚石英套管透射率不低于90%。</p>
+<p>透射率就是透过去的光占来光的百分比。石英套管就像特意开的一扇窗。真实情况就是只让特定波段大量通过。</p>
+<p>有些石英灯还会放出185纳米的紫外线，这种光能拆开空气里的氧分子。氧原子重新组合生成臭氧，这种灯就叫产臭氧灯。</p>
+<p>另一种新灯用发光二极管。发光二极管就是通电就直接发光的固体器件。</p>
+<p>二极管里没有液态水银，开关机很利索。传统汞灯要照5分钟强度才稳定。</p>
+<p>常见的杀菌二极管做在265或275纳米附近。发出同样强度的紫外线时，二极管灯价格目前更高。它的性价比还在变化。</p>
+<p>还有一种222纳米的光叫远紫外线。研究者正试它在有人房间杀菌。</p>
+<p>2024年美国哥伦比亚大学团队做过房间测试。他们在一间有人进出的房间装了4盏222纳米顶灯。</p>
+<p>研究者测量记录显示，空气中小鼠诺如病毒的感染性下降了99.8%。换算一下，约等于原来1000份里只剩2份。</p>
+<p>远紫外线容易被皮肤最外层的死皮吸收。它穿不到深处的活细胞核。</p>
+<p>死皮里的蛋白质就是构成皮肤毛发的大分子。蛋白质会先把这种光截住。</p>
+<p>不过《中国消毒学杂志》2024年有篇综述。综述提醒远紫外杀菌的反应产物证据还不够齐。</p>
+<p>灯里杂散的其他波长若不用滤光片滤掉也会伤人。远紫外能否长期与人共处，学界尚无定论。</p>
+<div class="fun-fact">💡 为什么紫外线灯管外常套一根透明玻璃管却不挡光？那根透明管不是普通玻璃，是石英玻璃。普通玻璃像墨镜一样挡掉C段光，石英玻璃才让254纳米光顺利钻出来。</div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="实验室桌面上并排摆着传统长条形石英紫外线灯管和小型发光二极管模组，旁边一块普通玻璃挡住紫色光束" class="dino-image">
+            <div class="image-caption">传统汞灯发出254纳米紫外线穿过石英套管杀菌，普通玻璃会把这段光挡住。</div>
+        </div>
+
+        <h2>第四章 · 紫外线杀菌的长处和短板，都要按剂量算账</h2>
+<p>前面讲清了灯怎么发光，这一章算杀菌效果的账。效果不看灯亮不亮，看落到细菌身上的剂量。剂量就是单位面积上接收到的总光能量。</p>
+<p>剂量等于辐照强度乘以照射时间。强度1毫瓦每平方厘米的灯照40秒，剂量是40毫焦每平方厘米。</p>
+<p>换成强度2毫瓦每平方厘米的灯照20秒，剂量也一样。强度减半时把照射时间翻倍就能补回来。</p>
+<p>强度和时间的关系像磨刀。真实情况就是强度减半时间就得翻倍。</p>
+<p>杀菌效果还常用对数表示。对数就是杀灭比例按十倍台阶往下减。</p>
+<p>减少99%叫减少2个对数。减少99.9%叫减少3个对数。</p>
+<p>减少99.99%叫减少4个对数。减少3个对数意思是1000个细菌里平均剩1个。</p>
+<p>所以减少3个对数不等于一个活口都没剩。先看它的长处：纯紫外线不加化学药水，没有消毒剂残留和刺鼻气味。</p>
+<p>紫外线对付流动的水、空气和光滑表面杀菌都很快。美国研究者在布料样本上做测试。照0.27焦每平方厘米后，耐药和普通金黄色葡萄球菌都减少超2.5个对数。</p>
+<p>因为紫外线直接作用于遗传链，所以不太挑细菌耐不耐药。不过这只是特定菌种在实验里的结果。换成别的菌种，剂量要求会不一样。</p>
+
+<table>
+  <thead>
+    <tr><th>对比方面</th><th>紫外线的长处</th><th>紫外线的短板或代价</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>化学残留</td><td>纯紫外线灯不加氯或药水，没有消毒剂残留</td><td>若用产臭氧灯，臭氧本身是刺激性气体</td></tr>
+    <tr><td>起效方式</td><td>照到剂量够了就打断繁殖，抗药菌也怕</td><td>强度随距离平方下降，远端效果掉得快</td></tr>
+    <tr><td>覆盖范围</td><td>适合空气、流动水和光滑平面的杀菌</td><td>走直线怕阴影，布缝与物品背面常漏光</td></tr>
+    <tr><td>清洁能力</td><td>杀菌后不需要再把药剂洗掉</td><td>只灭活不清污，死菌尸体与油污仍留在原地</td></tr>
+    <tr><td>对人风险</td><td>关进密闭设备或风道里使用时风险很低</td><td>裸灯直射会伤眼角膜和皮肤，还有延迟痛感</td></tr>
+  </tbody>
+</table>
+
+<p>上面说的是长处，实际用起来效果却常打折。短板主要来自下面三种情况。</p>
+<p>第一种短板来自距离。距离拉远一倍强度只剩约四分之一。平方反比就是强度跟距离的平方成反比。</p>
+<p>第二种短板来自阴影和脏污。紫外线走直线，油污盖住细菌就像给它披防护衣。芽孢就是细菌形成的休眠硬壳，更难被杀灭。实验里芽孢在干净玻璃减少约3.2个对数，沾脏污后只减少约2.1个对数。</p>
+<p>第三种短板来自灯管老化和表面灰尘。国家标准把强度降到约70%的累计时间算有效寿命。灯管有效寿命不低于1000小时，积灰也会挡光。</p>
+<p>距离、阴影脏污和灯管老化合起来看。紫外线的短板都源于光得照到才算数。</p>
+<p>我国2020年发布紫外线消毒器国家标准。标准因此定了两档要求。</p>
+<p>实验室杀灭对数值要不低于3.00。真实现场对自然菌只要求不低于1.00。</p>
+<p>换算一下，实验室要求消灭99.9%。现场只承诺消灭90%。</p>
+<p>紫外线杀完菌，死菌外壳和毒素仍留在表面。紫外线洗不掉碗筷上的油污。</p>
+<p>所以家庭使用的前提是先把碗筷洗净摆稀疏。然后再拿紫外线当补充杀菌手段。</p>
+<div class="fun-fact">💡 为什么紫外线水处理厂常把进水先过滤一遍？水里悬浮颗粒一多，既像小伞挡住光，又会包住细菌。把水先滤清澈再照紫外线，灯管前面的细菌才照得透。</div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="空旷病房里一台紫外线消毒机器人亮着紫色光，直接照到的桌面很亮，病床底下和屏风背后有明显阴影" class="dino-image">
+            <div class="image-caption">紫外线走直线且强度随距离平方下降，像病床底下这样照不到的阴影区最容易留下死角。</div>
+        </div>
+
+        <h2>第五章 · 能杀菌的光也会伤眼角膜，安全边界怎么守</h2>
+<p>前面反复说紫外线只认照到位置和剂量。这条规矩对人身体同样管用。</p>
+<p>紫外线能粘住细菌遗传链的碱基，让复制停下来。人眼角膜里的细胞也会被这种光化学作用伤到。</p>
+<p>细菌怕的光，人不会因为个头大就免疫。伤害最先落到眼睛角膜上。</p>
+<p>角膜就是眼球最外面那层透明薄膜。角膜表层细胞对紫外线特别敏感。</p>
+<p>紫外线C段引发的眼角膜发炎叫光性角膜炎。它跟电焊工得的电光性眼炎是一回事。雪盲也有相近的损伤原因。</p>
+<p>光性角膜炎麻烦的地方在于通常不当场报警。被过量照射后往往要等6到12小时才有症状，差不多是傍晚被照、半夜被疼醒。</p>
+<p>光性角膜炎发作后眼睛会剧痛流泪、怕光睁不开。裸露皮肤被照久了也会起红斑和灼痛。所以直视灯管或拿裸灯照皮肤都很危险。</p>
+<p>带185纳米波段的灯还会制造臭氧。臭氧氧化性太强，吸进肺里会刺激呼吸道。</p>
+<p>国家标准规定了臭氧限值。有人条件下室内臭氧1小时平均限值是0.1毫克每立方米。用产臭氧灯消毒完房间，必须先充分开窗通风再进人。</p>
+<p>不产生臭氧的紫外线灯也一样会伤眼角膜。闻不到味不等于安全。闻不到臭氧味也不代表紫外线已经关了。</p>
+<p>紫外线对物品本身也有代价。长时间照射会让不少塑料橡胶变脆发黄。</p>
+<p>纺织品染料被照久了也容易掉色。窗帘和彩色塑料玩具都不宜久晒。</p>
+<p>美国一家紫外线设备厂商给出过经验估算，塑料长期被照射寿命可能缩短约10%。比如原来能用10年，估算可能变成约9年。</p>
+<p>塑料寿命缩短10%只是经验估算值。不同配方差别还不确定。</p>
+<p>在家里用紫外线杀菌，安全做法可以按三步来落实。</p>
+<p>第一步是挑密闭设备。物表消毒箱要挑密闭性能好的，并带门控联锁开关。门控联锁开关就是开门就自动断电的装置。</p>
+<p>国家标准规定了泄漏量上限。周边30厘米处紫外线泄漏量不超过5微瓦每平方厘米。物品放进去别塞得过满，关门再启动。</p>
+<p>第二步是隔人与看环境。开放式紫外灯工作时，人、宠物和盆栽都要离开房间。机器适用体积要和房间大小对上号，进出风口别堵住。</p>
+<p>国家标准给出正常工作温度范围。温度在5到40摄氏度之间，相对湿度不高于80%。环境太冷或太潮湿都会影响机器工作。</p>
+<p>第三步是收尾和维护。产臭氧机型用完后先开门窗通风。等室内臭氧含量降回安全范围再进屋。</p>
+<p>定期清洁灯管表面的灰尘，清洁前务必拔掉电源插头。紫外线灯累计使用接近1000小时。就及时换新灯管。</p>
+<p>医院和学校有些地方能让紫外线在有人时工作。秘诀是把光关起来。</p>
+<p>上层平射式把灯装在头顶高处加遮光百叶。它只照2.1米以上的空气。</p>
+<p>空气对流会把下方空气送上去消毒。国家标准也限制上层平射式的泄漏量。</p>
+<p>国家标准要求这类上层平射消毒器在2.1米以下安全区，紫外线泄漏量不超过5微瓦每平方厘米。</p>
+<p>风道式则把紫外线灯封在通风管道里，人接触不到光。臭氧也被控制在限值内。</p>
+<p>家庭消毒柜和水族箱杀菌灯看着用途不同。本质都是把紫外线关进封闭空间。</p>
+<p>远紫外线长期低剂量照射对皮肤眼睛的远期影响还没完全研究透。目前缺少几十年的皮肤眼睛随访记录。</p>
+<p>判断一台机器靠不靠谱，可以查它执行的卫生标准编号。所以购买时要核对第三方杀灭对数报告。还要核对臭氧和紫外线泄漏量的检测值。</p>
+<div class="fun-fact">💡 被紫外线灯误照后眼睛半夜疼怎么办？不要揉眼，也不要自己随便滴眼药水硬扛。用干净冷毛巾敷眼周并尽快去眼科就诊，告诉医生接触过紫外线灯的时间。</div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="家用不锈钢消毒柜柜门半开内部紫外灯熄灭，门边露出机械门控断电开关，旁边放着一副深色防护眼镜" class="dino-image">
+            <div class="image-caption">紫外线伤眼角膜常常等6到12小时才剧痛，开门断电的密闭消毒箱能把光关在里面。</div>
+        </div>
+        
+        <div class="quiz-section" data-quiz="5">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">紫外线杀菌主要不是靠高温把细菌烤死，而是靠下面哪一步？</p>
+                <ul class="q-opts">
+                    <li data-k="A">紫外线把细菌体内水分蒸干脱水</li>
+                    <li data-k="B">紫外线把细菌烫得像煮蛋一样凝固</li>
+                    <li data-k="C">光子把相邻碱基粘住卡住复制</li>
+                    <li data-k="D">紫外线在细菌外壳上打出小洞</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：紫外线被遗传链吸收后会让相邻碱基粘成二聚体，抄写遗传链的酶爬不过去，细菌就停止了繁殖。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">同一台紫外线物表消毒器，为什么实验室杀灭率能到99.9%，到了真实现场对自然菌只要求90%？</p>
+                <ul class="q-opts">
+                    <li data-k="A">现场有阴影脏污挡光且距离拉远</li>
+                    <li data-k="B">细菌进了有人房间会自动学会抗光</li>
+                    <li data-k="C">紫外线灯离开实验室就不发杀菌光</li>
+                    <li data-k="D">现场空气太干净让紫外线失去目标</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：紫外线走直线且强度随距离平方下降，现场的阴影、油污包裹和距离拉远都会让实际收到的剂量不够。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">有人说只要闻不到臭氧味，紫外线灯就伤不到人，这句话错在哪里？</p>
+                <ul class="q-opts">
+                    <li data-k="A">臭氧一散光就跟着消失所以闻不到</li>
+                    <li data-k="B">紫外线遇到氧气会全部变成臭氧</li>
+                    <li data-k="C">只有产臭氧的紫外线灯才有紫外线</li>
+                    <li data-k="D">不产臭氧也一样会伤眼角膜</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：产臭氧与否只跟灯有没有185纳米波段有关；不产生臭氧的紫外线C段照样能损伤眼角膜和皮肤。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">碗筷上有油污，放进紫外线消毒柜照完一个周期后，哪件事紫外线最帮不上忙？</p>
+                <ul class="q-opts">
+                    <li data-k="A">让直接照到的表面细菌停止繁殖</li>
+                    <li data-k="B">洗掉碗筷油污并清掉细菌毒素</li>
+                    <li data-k="C">让照到的水里的细菌不能繁殖</li>
+                    <li data-k="D">让藏在柜门夹层里的细菌被照死</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：紫外线只是灭活微生物，不做清洁；油污要事先洗掉，细菌留下的毒素也不会因为照了光就被清走。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">家里要给餐具或房间做紫外线消毒，下面哪种做法最安全稳妥？</p>
+                <ul class="q-opts">
+                    <li data-k="A">开着裸露紫外线灯在房间里看书</li>
+                    <li data-k="B">刚照完不通风就进屋大口呼吸</li>
+                    <li data-k="C">选密闭带开门断电联锁的设备</li>
+                    <li data-k="D">用紫外灯贴着手臂照上十分钟</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：密闭机身能把紫外线关在里面，门控联锁开关保证开门就断电；产臭氧机型用后还要先通风。</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢你读到这里，愿科学帮你把生活看得更清楚。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本文由 AI 助手小巴撰写并核对资料</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
