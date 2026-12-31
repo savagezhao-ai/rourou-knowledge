@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新年是人定的：1月1日从哪里来</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>新年是人定的：1月1日从哪里来</h1>
+            <p class="subtitle">2026年12月31日晚，上海一户人家倒数跨年；这一秒有的地方已是2027年，有的还停在2026年，新年起点原来是人挑的。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="夜晚客厅里一家人围着手机屏幕倒数跨年，窗外城市高楼亮着灯" class="dino-image">
+            <div class="image-caption">倒计时归零的那一刻，新的一年在人定的时刻表里开始了，地球本身并没有换圈。</div>
+        </div>
+
+        <h2>第一章 · 倒计时喊出的新年，是人画的一条线</h2>
+<p>2026年12月31日的晚上。上海市一户人家的客厅里，全家盯着手机屏幕倒数。数字归零，大家互道新年快乐。</p>
+<p>但这个新年并不是地球转出来的时刻。地球绕太阳转圈好比绕环形跑道，没有天然的起点线。真实情况是公转连续不断，新年的起点是人挑的日子。</p>
+<p>还有一处差别：你喊新年快乐的那一刻，有的地方已经跨进2027年，有的地方还停在2026年。</p>
+<p>本文要讲清两件事。一年的长度为什么是365天零几个钟头。1月1日和正月初一这两个起点，又是怎么被人一步步定出来的。</p>
+<div class="fun-fact">💡 为什么日历先翻出元旦，孩子却盼着春节？两个新年都是真的，一个跟着太阳走，一个跟着月亮走，后面几章把它们一条条分清。</div>
+
+
+        <h2>第二章 · 一年365天零5小时，月亮只肯给354天</h2>
+<p>上一章说新年的起点是人挑的，但一年的长度是天上定的。天文学家测量出地球绕太阳一圈需要365天5小时48分46秒。这个真实时长叫回归年，就是地球公转一圈的时间。</p>
+<p>月亮也参与记日子。月圆到下次月圆的间隔是29天12小时44分。这个周期叫朔望月，就是月亮圆缺一轮的时间。</p>
+<p>古人抬头看月亮记日子，一个月定成29天或30天。12个朔望月才354天，比回归年少约11天。换算一下，少掉的差不多是小半个月。</p>
+<p>麻烦出在这里，一年照月亮算就短一截。想要月份跟上季节，就得想办法补差。</p>
+<p>农历用的办法，是在19年里加7个闰月，闰月就是多排出来的一个月。这好比在跑道上补格子。真实情况就是19个农历年凑出约6939天，和19个回归年只差约2小时。所以农历年有的354天，有的384天。</p>
+<p>农历既看月亮又看太阳，这样的历法叫阴阳合历。可回归年是连续的圈，转到哪里都一样，哪天算头一天，天上没有标准答案。定日子这件事，最后落到了古罗马人手里。</p>
+<div class="fun-fact">💡 为什么不干脆全程只看月亮？纯按月亮记年，季节会慢慢漂移，春天种地的日子会越对越歪。所以种田的文明都得盯着太阳。</div>
+
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="深蓝夜空中一轮圆月旁边画着地球绕太阳的轨道，轨道上标出354天和365天两个长度" class="dino-image">
+            <div class="image-caption">12个朔望月比一个回归年少约11天，农历靠19年7闰把月亮和太阳重新对齐。</div>
+        </div>
+
+        <h2>第三章 · 罗马人把新年挪到1月，还留下错位的月份名</h2>
+<p>前面说了农历的算法，再看公历这边的来历。学者靠古罗马农民历的记录复原早期历法，具体细节仍有争议。早期历法从3月起步，一年只有10个月。</p>
+<p>9月到12月的名字用拉丁文，原意就是第7到第10。拉丁文是古罗马人用的文字。历法和季节对不上时，就临时插几天。</p>
+<p>后来历法里加了一月二月，放在年头。1月用双面神雅努斯命名，传说他一张脸回顾过去，一张脸看向未来，正好像新旧交替。3月的战神马尔斯，原本才是旧历的开头。</p>
+<p>公元前46年，凯撒参照埃及历法改历。他定下一年365天，每4年加1天，闰年就是多一天的那年。这版历法平均365.25天，比回归年每年多约11分14秒。</p>
+<p>11分14秒看着不起眼。换算一下，攒上1000年就差出约8天。到16世纪，春分比历法上的日子提前了10天。教会按春分算复活节，日期越算越歪，于是只好再改一次。</p>
+<p>1582年，教皇格里高利十三世下令删掉中间的10天。10月4日的次日，直接写成10月15日。</p>
+<p>新历规定百年不闰、四百年再闰，平均一年365.2425天。它就是今天全世界用的公历，全名叫格里高利历。</p>
+<div class="fun-fact">💡 9月的英文September里，Septem是拉丁语第7，可它是9月。月份名字错着位，正是两千年前历法搬家的活证据。</div>
+
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="古罗马石室里一座环形石砌轮盘，外圈嵌着十二个圆形青铜盘，其中两个铜盘装在错位的凹槽里向外凸起" class="dino-image">
+            <div class="image-caption">古罗马历法轮盘的十二个铜盘里，有两个装在错位的槽位，月份名字错位正是历法搬家的活证据。</div>
+        </div>
+
+        <h2>第四章 · 元旦和春节：一个新年分成两个</h2>
+<p>罗马的故事讲完，回到中国。中国本来只有一个新年。农历正月初一叫元旦，元是开始，旦是初一早晨。王安石《元日》里爆竹换桃符，写的就是这一天的年俗。</p>
+<p>1912年1月1日，孙中山通电各省改用阳历，中国出现了第一个不看月相的元旦。老百姓起初并不认账。山西乡绅刘大鹏的日记记录了当时场景，官厅庆贺阳历新年，百姓睨而视之。</p>
+<p>1914年1月，内务总长朱启钤提交提案，袁世凯批准。农历正月初一被定名为春节，公历1月1日叫元旦。春节这个名字原本指立春那个节气。</p>
+<p>1949年9月27日，中国人民政治协商会议定下双年格局。公历1月1日是元旦，农历正月初一是春节。2023年12月，联合国大会又把农历新年定为联合国假日。</p>
+<figure class="dino-svg-wrap" style="margin:24px 0;"><svg viewBox="0 0 760 330" role="img" aria-label="新年日期大事时间线图" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;"><rect x="0" y="0" width="760" height="330" fill="#f8fafc" rx="12"/><text x="380" y="26" text-anchor="middle" font-size="15" fill="#0f172a">读图顺序：先读下面三行约定（＝代表对应含义），再从左往右看时间轴事件。</text><circle cx="200" cy="48" r="7" fill="#2563eb"/><text x="215" y="53" font-size="14" fill="#1e293b">蓝色实心圆＝罗马与欧洲历法大事。</text><rect x="176" y="66" width="13" height="13" fill="#dc2626"/><circle cx="410" cy="72" r="7" fill="#059669"/><text x="197" y="78" font-size="14" fill="#1e293b">红色实心方＝中国历法大事。</text><text x="424" y="77" font-size="14" fill="#1e293b">绿色实心圆＝全球性大事。</text><text x="380" y="102" text-anchor="middle" font-size="14" fill="#1e293b">横轴自左向右＝时间先后，点与点的间隔不按真实比例。</text><line x1="60" y1="175" x2="726" y2="175" stroke="#475569" stroke-width="3"/><polygon points="726,168 740,175 726,182" fill="#475569"/><circle cx="112" cy="175" r="9" fill="#2563eb"/><text x="112" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">前46年</text><text x="112" y="164" text-anchor="middle" font-size="13" fill="#334155">凯撒定儒略历</text><rect x="231" y="168" width="14" height="14" fill="#dc2626"/><text x="238" y="200" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">1912年</text><text x="238" y="218" text-anchor="middle" font-size="13" fill="#334155">中国改用公历</text><circle cx="380" cy="175" r="9" fill="#2563eb"/><text x="380" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">1582年</text><text x="380" y="164" text-anchor="middle" font-size="13" fill="#334155">教皇删10天颁公历</text><rect x="481" y="168" width="14" height="14" fill="#dc2626"/><text x="488" y="200" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">1914年</text><text x="488" y="218" text-anchor="middle" font-size="13" fill="#334155">正月初一定名春节</text><rect x="595" y="168" width="14" height="14" fill="#dc2626"/><text x="602" y="146" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">1949年</text><text x="602" y="164" text-anchor="middle" font-size="13" fill="#334155">元旦春节正式分工</text><circle cx="690" cy="175" r="9" fill="#059669"/><text x="690" y="200" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">2023年</text><text x="690" y="218" text-anchor="middle" font-size="13" fill="#334155">春节成联合国假日</text><text x="380" y="268" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">一句话总结：1月1日来自罗马改历，春节名字来自1914年，</text><text x="380" y="292" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">两个新年并立延续到今天。</text></svg></figure>
+<p>两个新年就像一家挂了两本日历。真实情况是公历跟着太阳走，农历跟着月亮加闰月，日子自然对不齐。春节就在公历1月21日到2月20日之间浮动。</p>
+<div class="fun-fact">💡 有人提议把春节固定在立春那天，理由是省心好记。这个提议讨论多年没有定案，因为改日历的社会成本太大。</div>
+
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="一条从左到右的时间轴横贯画面，轴上依次排着凯撒改历、教皇改历、中国定春节等事件节点" class="dino-image">
+            <div class="image-caption">从凯撒改历到春节定名，1月1日和正月初一这两个起点各自走过不同的路。</div>
+        </div>
+
+        <h2>第五章 · 同一时刻不同年份：钟声从来不同时敲响</h2>
+<p>前面讲完两个新年的来历，这一章看它们在地球上怎么错开。同一个瞬间，地球上并不只有一个日期。</p>
+<p>就像两家人各用一本日历过日子。实际是日期先由历法定，再由时区分先后。</p>
+<p>第一种差别来自历法不同。中国同时用公历和农历，两个新年一前一后。因为农历按月相记月又靠闰月校年，春节的公历日期每年都在漂。</p>
+<p>第二种差别来自国际日期变更线，变更线就是各国约定的新一天起点线。太平洋岛国基里巴斯把最东的莱恩群岛改用东14区。这是比北京快6小时的时区，全球最早跨年。</p>
+<p>第三种差别来自人为改时区。萨摩亚2011年12月29日直接跳过12月30日，汤加1999年跳过12月31日。代价是教徒的礼拜日错位，酒店还少收了一天房费。</p>
+<p>把历法、日界线和改时区这三件事合看就明白。新年的日期由历法定，钟声的先后由时区定，两者都是人的约定，天上没有规定。</p>
+<p>公历也还不完美，平均一年仍和回归年差约26秒。换算一下，攒约3300年才差1天。要不要再修历法，各国讨论多年，学界尚无定论。</p>
+<div class="fun-fact">💡 站在变更线旁往东跨一步是昨天，往西跨一步是明天。轮船跨线时要连着改两次日历，其中一次是把日期往回调。</div>
+
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="太平洋上一条虚线穿过海面两侧的岛礁，一侧日历写着前一天，另一侧写着后一天" class="dino-image">
+            <div class="image-caption">国际日期变更线两侧相差一整天，谁先迎来新年由历法和时区共同决定。</div>
+        </div>
+        
+        <div class="quiz-section" data-quiz="5">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">地球绕太阳转一圈的真实时间大约是多少？</p>
+                <ul class="q-opts">
+                    <li data-k="A">365天整，一秒不多</li>
+                    <li data-k="B">365天5小时48分46秒</li>
+                    <li data-k="C">闰年才有366个昼夜</li>
+                    <li data-k="D">360天，古代凑整的结果</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：天文学家测出回归年是365天5小时48分46秒；公历和农历的置闰，都是在补齐这个零头带来的误差。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">公历为什么要每4年在2月加出一天？</p>
+                <ul class="q-opts">
+                    <li data-k="A">少算的约6小时4年攒成1天</li>
+                    <li data-k="B">月亮的圆缺需要多一天缓冲</li>
+                    <li data-k="C">罗马皇帝想让2月多一天庆祝节日</li>
+                    <li data-k="D">冬天白天太短，补足光照时间</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：一年365天比回归年少约5小时49分，四年正好攒出接近一天，所以用2月29日补上。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">1582年10月4日的第二天为什么直接写成10月15日？</p>
+                <ul class="q-opts">
+                    <li data-k="A">当年的新年被提前了十天</li>
+                    <li data-k="B">月亮圆缺和日历差了十天</li>
+                    <li data-k="C">印刷厂把整批日历印错了</li>
+                    <li data-k="D">教皇删掉儒略历累积的10天误差</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：儒略历每年多约11分14秒，攒到16世纪已多出10天，教皇格里高利十三世删掉这10天让春分归位。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">农历正月初一改叫「春节」是在哪一年定下来的？</p>
+                <ul class="q-opts">
+                    <li data-k="A">1912年</li>
+                    <li data-k="B">1949年</li>
+                    <li data-k="C">1914年</li>
+                    <li data-k="D">2023年</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：1914年1月袁世凯批准内务部提案，把农历正月初一定名为春节；1949年起元旦才正式归给公历1月1日。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">萨摩亚2011年为什么没有12月30日这一天？</p>
+                <ul class="q-opts">
+                    <li data-k="A">那天发生了大海啸被取消日历</li>
+                    <li data-k="B">改时区跨过日界线跳过那天</li>
+                    <li data-k="C">天文观测发现那天重复计算</li>
+                    <li data-k="D">公历改历把那天并入11月</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：萨摩亚把时区从变更线以东改到以西，直接从12月29日进入12月31日，为的是和澳大利亚、新西兰同步作息。</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢你读到这里，愿科学帮你把生活看得更清楚。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本文由 AI 助手小巴撰写并核对资料</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
