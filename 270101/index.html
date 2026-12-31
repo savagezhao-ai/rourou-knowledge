@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火锅是怎么来的，南北锅为何不同</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>火锅是怎么来的，南北锅为何不同</h1>
+            <p class="subtitle">商代的双层温鼎已经能边煮边吃，比火锅店早了约三千年；北京铜锅、潮汕牛肉锅、川渝麻辣锅各有各的道理。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="博物馆展柜里的商代青铜温鼎，鼎身剖面露出上下两层，下层炉门里透出炭火红光" class="dino-image">
+            <div class="image-caption">温鼎在夹层里放炭火保温，贵族祭祀完还能吃到热菜，这是火锅最早的祖先。</div>
+        </div>
+
+        <h2>第一章 · 商代就有的温鼎，是火锅最早的祖先</h2>
+<p>2026年12月31日的晚上，上海市一户人家围着火锅跨年。锅底咕嘟作响，筷子在雾气里进进出出。这口锅看着现代，其实它的祖先已经约三千岁。</p>
+<p>火锅祖先最早要数商代的温鼎。鼎就是古代煮东西的三足锅，温鼎是带保温设计的鼎。青铜就是铜和锡熔成的金属，商周贵族常用它做器物。</p>
+<p>1989年，江西新干大洋洲的商代大墓出土了一件兽面纹青铜温鼎。它鼎身分上下两层，下层是放炭的火膛，正面还有能开合的炉门。</p>
+<p>夹层炭火相当于给食物配了个随身小火炉。就像给饭碗配了保温底座，真实情况就是炭火持续供热。因为祭祀仪式又长又慢，贵族祭祀完还能吃上热菜。</p>
+<p>汉代把它做成了单人份。1988年，江苏扬州一座西汉墓出土了青铜染炉和染杯。染炉分三部分，上面架小锅，中间放炭，下面是承盘，一人一套边煮边吃。</p>
+<p>三国时期又玩出了新花样。《三国志》记载，魏文帝曹丕赐给大臣钟繇一口五熟釜。釜身分五格，能同时煮出五种味道的食物，算是今天九宫格和鸳鸯锅的祖先。</p>
+<div class="fun-fact">💡 火锅在古代有个接地气的旧名字：古董羹。食材下锅会发出咕咚声，古人干脆拿声音起名。名字土气，吃法是真的香。</div>
+
+        <h2>第二章 · 涮字登场：从拨霞供到千叟宴</h2>
+<p>上一章的锅负责煮，涮这个动作要等刀工跟上。因为肉切得够薄，热水里一过就能吃，这才叫涮。最早的涮肉画面出自北方草原民族。</p>
+<p>1984年，内蒙古敖汉旗一座辽代墓里发现了壁画。画上三人围着火锅席地而坐，中间的人正在涮肉。锅旁摆着装食材的容器，还有调料碗和酒杯。</p>
+<p>把涮法写得最细的，是南宋文人林洪。他在食谱《山家清供》里记下一段雪天吃法。</p>
+<p>当时他游武夷山得到一只兔，山中没有厨师。止止师教他把兔肉切薄片，用酒、酱、椒、桂腌渍。风炉烧水，夹肉入汤摆熟，蘸汁来吃。</p>
+<p>林洪给这吃法取名拨霞供。红肉薄片在清汤里翻动，他形容成浪涌晴江雪，风翻晚照霞。锅里有肉，眼里有景。</p>
+<p>到宋代，火锅已经走进寻常百姓家。孟元老在《东京梦华录》里记载，每年十月初一民间办暖炉会。家家围着火炉喝酒吃锅，就像冬天的节日，真实情况就是暖炉会成了宋人的冬日习俗。</p>
+<p>清代火锅迎来高光时刻。火锅这个叫法在袁枚《随园食单》里明确出现。乾隆四十四年的御膳档案记录，他一个月里吃了66次火锅，品类多达23种。</p>
+<p>千叟宴把火锅吃成了盛事。嘉庆元年正月初一，太上皇乾隆宴请各地老人，赴宴者3056人，动用银、锡、铜火锅1550个。换算一下，平均每两位老人就能摊到一个火锅。宴席规模各文献记载略有争议，但1550个火锅是共同数字。</p>
+<div class="fun-fact">💡 「涮羊肉是忽必烈打仗时急出来的」这个传说流传很广。但正史里查不到实据，学界推测是后人编的故事。记史靠档案，传说就让它留在传说里。</div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="雪夜武夷山木屋里两人围坐风炉小锅涮薄兔肉片，窗外雪压松枝" class="dino-image">
+            <div class="image-caption">雪天里林洪照止止师的方法涮兔肉片蘸汁吃，给这吃法取名拨霞供。</div>
+        </div>
+
+        <h2>第三章 · 三口锅分家：铜锅、牛肉锅和麻辣锅</h2>
+<p>上一章的火锅在北方定型，往南传的路上慢慢分了家。各地按本地食材和气候调汤底，长出了三口风格完全不同的锅。</p>
+<p>第一种是北京铜锅涮羊肉。铜锅炭火，清汤里只放海米、葱花、姜片和口蘑汤。羊肉选内蒙古的苏尼特羊，只取上脑、黄瓜条、大小三岔、磨裆五个部位。手切羊肉薄到约0.9毫米，一盘约40片、净重约200克，码在盘上立着不倒。</p>
+<p>第二种是潮汕牛肉火锅。锅底是牛骨清汤加白萝卜，几乎不放香料。黄牛当天现宰，从屠宰到上桌控制在4小时内。清水锅的前提是肉足够新鲜，一头牛只有约三分之一能进清水锅。</p>
+<p>第三种是川渝麻辣火锅。重庆码头船工把没人要的牛内脏，俗称牛下水，加辣椒、花椒一锅煮，便宜又能祛寒湿。1891年重庆开埠后码头更热闹，民国初小贩挑担卖水八块，一个铜板八片牛肉。牛油加花椒的组合让这一锅以麻辣闻名。</p>
+<p>三口锅汤底不同，道理相通。铜锅和潮汕用清汤衬出肉的本味，就像清水里能照出鱼的样子，真实情况就是汤淡了肉味才显出来。川渝反过来用麻辣压腥提香，全看当地最想突出哪一味。</p>
+<p>涮的秒数也是规矩：吊龙是牛脊背上的长条肉，涮约8秒。</p>
+<p>五花趾是牛后腿的腱子肉，要涮10到15秒。胸口朥是胸口脂肪，煮2到3分钟才变脆。</p>
+<p>胸口朥是胸口脂肪，煮2到3分钟才变脆。各店印在盘子上的秒数不完全一样，记录存在误差。</p>
+<p>三口锅的吃法后来都进了店。1926年，马氏兄弟把重庆火锅开进饭店。2008年涮羊肉技艺列入国家级非遗，2024年潮汕牛肉火锅技艺列入汕头市级非遗。</p>
+
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三口火锅家族对比图">
+  <rect x="0" y="0" width="760" height="470" rx="14" fill="#f8fafc"/>
+  <text x="20" y="26" font-size="14" fill="#334155">读图顺序：先读下方四条图例约定（＝代表对应含义），再按左中右三列对比卡片。</text>
+  <text x="20" y="50" font-size="14" fill="#1e3a8a">蓝色标头卡片＝北京铜锅涮羊肉，铜锅炭火清汤涮羊肉。</text>
+  <text x="20" y="74" font-size="14" fill="#047857">绿色标头卡片＝潮汕牛肉火锅，牛骨清汤涮鲜牛肉。</text>
+  <text x="20" y="98" font-size="14" fill="#b91c1c">红色标头卡片＝川渝麻辣火锅，牛油锅底涮毛肚、下水，下水就是动物内脏。</text>
+  <text x="20" y="122" font-size="14" fill="#334155">每张卡片从上到下＝汤底、涮多久、蘸料、道理四行，数值为常见参考。</text>
+
+  <rect x="20" y="140" width="225" height="230" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="20" y="140" width="225" height="34" rx="12" fill="#1e3a8a"/>
+  <text x="132" y="163" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">北京铜锅</text>
+  <text x="34" y="202" font-size="14" fill="#1e293b">汤底：清汤加海米、姜片</text>
+  <text x="34" y="224" font-size="14" fill="#1e293b">和口蘑汤，几乎无油。</text>
+  <text x="34" y="256" font-size="14" fill="#1e293b">涮多久：手切羊肉片</text>
+  <text x="34" y="276" font-size="14" fill="#1e293b">约0.9毫米厚，十几秒熟。</text>
+  <text x="34" y="308" font-size="14" fill="#1e293b">蘸料：芝麻酱打底，</text>
+  <text x="34" y="328" font-size="14" fill="#1e293b">配韭菜花和酱豆腐。</text>
+  <text x="132" y="356" text-anchor="middle" font-size="13" fill="#475569">道理：清汤衬出羊肉本味</text>
+
+  <rect x="267" y="140" width="225" height="230" rx="12" fill="#ffffff" stroke="#6ee7b7" stroke-width="2"/>
+  <rect x="267" y="140" width="225" height="34" rx="12" fill="#047857"/>
+  <text x="379" y="163" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">潮汕牛肉锅</text>
+  <text x="281" y="202" font-size="14" fill="#1e293b">汤底：牛骨清汤加白萝卜，</text>
+  <text x="281" y="224" font-size="14" fill="#1e293b">几乎不放香料。</text>
+  <text x="281" y="256" font-size="14" fill="#1e293b">涮多久：吊龙约8秒，</text>
+  <text x="281" y="276" font-size="14" fill="#1e293b">五花趾（腱肉）约10到15秒。</text>
+  <text x="281" y="308" font-size="14" fill="#1e293b">蘸料：一碟沙茶酱，</text>
+  <text x="281" y="328" font-size="14" fill="#1e293b">加芹菜粒和炸蒜蓉。</text>
+  <text x="379" y="356" text-anchor="middle" font-size="13" fill="#475569">道理：清汤全靠牛肉新鲜度撑味</text>
+
+  <rect x="514" y="140" width="225" height="230" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-width="2"/>
+  <rect x="514" y="140" width="225" height="34" rx="12" fill="#b91c1c"/>
+  <text x="626" y="163" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">川渝麻辣锅</text>
+  <text x="528" y="202" font-size="14" fill="#1e293b">汤底：牛油加辣椒、花椒</text>
+  <text x="528" y="224" font-size="14" fill="#1e293b">和豆瓣，越煮越辣。</text>
+  <text x="528" y="256" font-size="14" fill="#1e293b">涮多久：毛肚（牛胃）约15秒，</text>
+  <text x="528" y="276" font-size="14" fill="#1e293b">讲究七上八下就捞。</text>
+  <text x="528" y="308" font-size="14" fill="#1e293b">蘸料：香油加蒜泥，</text>
+  <text x="528" y="328" font-size="14" fill="#1e293b">降温又解辣。</text>
+  <text x="626" y="356" text-anchor="middle" font-size="13" fill="#475569">道理：麻辣压住下水的腥味</text>
+
+  <text x="380" y="412" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">一句话总结：清汤衬味，麻辣遮腥，涮多久全由肉片厚薄决定。</text>
+  <text x="380" y="440" text-anchor="middle" font-size="14" fill="#475569">三口锅同根同源，差别只落在用什么汤、突出哪一味上。</text>
+</svg>
+
+
+<table>
+  <thead>
+    <tr><th>锅家族</th><th>汤底主角</th><th>一句话特点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>北京铜锅</td><td>清汤加海米、口蘑汤</td><td>炭火铜锅涮手切羊肉，蘸麻酱</td></tr>
+    <tr><td>潮汕牛肉锅</td><td>牛骨清汤加白萝卜</td><td>现宰黄牛按部位切，掐秒涮</td></tr>
+    <tr><td>川渝麻辣锅</td><td>牛油、辣椒、花椒</td><td>码头出身，专涮毛肚下水</td></tr>
+    <tr><td>贵州酸汤锅</td><td>发酵番茄红酸汤</td><td>酸味开胃，配黄牛肉或鱼</td></tr>
+    <tr><td>海南椰子鸡锅</td><td>新鲜椰子水</td><td>椰汁当汤煮文昌鸡，清甜</td></tr>
+  </tbody>
+</table>
+
+<p>表里的锅家族只是一角。云南菌汤锅、广东打边炉各地都有，配方差异不小。想吃透一口锅，得去当地锅里找答案。</p>
+<div class="fun-fact">💡 潮汕本地几乎不养牛，黄牛多从云贵地区运来现宰。判断牛肉丸好不好，广东2025年实施的地方标准定了个硬指标：牛肉含量超过90%，才配叫汕头牛肉丸。</div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="未来感展厅里三台发光灶台并排，蓝绿红三色标头分别代表三种火锅家族" class="dino-image">
+            <div class="image-caption">三口锅汤底不同：铜锅清汤衬羊肉，潮汕清汤衬牛肉，川渝麻辣压腥提香。</div>
+        </div>
+
+        <h2>第四章 · 涮的物理：薄片为什么几秒就熟</h2>
+<p>三口锅都讲究涮几秒，背后是同一套物理。热要从汤传进肉的每一处，肉片越薄，热走到中心的距离就越短。接触面积还更大，受热更均匀。</p>
+<p>北京涮肉的0.9毫米有多薄？大约9张普通打印纸叠起来的厚度。</p>
+<p>0.9毫米的肉片在滚汤里十几秒就能熟透。传热就像走路，真实情况就是薄片让热少走了一大半路。</p>
+<p>涮毛肚讲究七上八下，也是物理。毛肚的主要成分是一种叫胶原蛋白的蛋白质，蛋白质就是构成身体的大分子。</p>
+<p>它在约70摄氏度开始收紧。烫久了反而变硬变韧，所以烫约15秒就该捞。</p>
+<p>麻和辣都不是味觉。辣是痛觉，辣椒素会打开身体里叫TRPV1的报警通道。</p>
+<p>辣和热共用同一条报警通道，它在约43摄氏度时会被热激活。辣椒素等于骗大脑说烫，这项研究在2021年拿了诺贝尔生理学或医学奖。</p>
+<p>麻更奇特，是一种触觉错觉。花椒里的羟基山椒素会阻断神经上的钾通道，让触觉神经自己放电。</p>
+<p>2013年伦敦大学学院团队做了个实验。志愿者调整振动器每秒振动的次数，也就是频率，来匹配嘴里的麻感。12名志愿者给出的答案都落在约50赫兹附近。</p>
+<p>所以麻其实是大脑收到的振动误报。辣椒素能溶于油脂，因此涮辣锅喝全脂牛奶比喝水更解辣。舌头管甜咸酸苦鲜，麻和辣走的是另一条神经线路。</p>
+<div class="fun-fact">💡 花椒在传统药用里被叫作牙痛树，古人拿它应急止牙痛。原理就藏在麻感里：麻是神经误报，痛觉信号被临时占了线。</div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="明亮厨房特写，筷子夹着一片极薄的红色肉片沉入沸腾清汤，白色蒸汽升腾" class="dino-image">
+            <div class="image-caption">肉片切得越薄，热传到中心的距离越短，滚汤里十几秒就熟透了。</div>
+        </div>
+
+        <h2>第五章 · 围炉的安全账：炭锅、生肉和烫嘴</h2>
+<p>上一章算了涮的物理，这一章算安全账。火锅围得越热闹，越要留神看不见的风险，头一个就是炭火配密闭房间。</p>
+<p>木炭燃烧不充分会产生一氧化碳。它无色无味，人中毒时往往毫无察觉。中国消防做过试验：在20平方米的房间里点燃452克木炭。5分钟后一氧化碳浓度约196ppm，30分钟后升到约452ppm。</p>
+<p>浓度就是一定量空气里混进多少毒气，ppm是百万分数的单位。换算一下，452ppm相当于每一百万份空气里混了452份一氧化碳。环境浓度在50到200ppm时，待1到2小时就可能中毒。</p>
+<p>真实事故不止一起。河南安阳一家美食城的包间里，6个人吃炭火锅发生一氧化碳中毒，其中3人没能救回来。</p>
+<p>密闭房间里烧炭就像屋里悄悄起了雾，真实情况就是毒气越攒越多。所以吃炭火锅必须开窗留缝，炭盆睡前要彻底熄灭。</p>
+<p>现在多数火锅店改用了电磁炉或燃气灶。电磁炉没有明火废气，风险小得多。用燃气锅要检查软管，闻到异味先关阀再开窗。</p>
+<p>涮肉还要生熟分开。生肉上带着细菌，细菌就是肉眼看不见的微小生物。</p>
+<p>夹生肉的筷子和直接入口的筷子要分开两双。肉片只有在完全变色时才安全，半生的肉可能带细菌和寄生虫。</p>
+<p>最后是烫嘴这件小事。刚出锅的食物里层汁水滚烫，吹凉了再入口。小孩坐位离锅远一些，汤底别加太满，免得沸腾溢出。</p>
+<p>从温鼎的夹层到今晚这一锅，火锅走了约三千年。它先是贵族的保温罐，后来是码头船工的救命饭，现在是一家人围坐的理由。锅一直在变，围着锅吃口热的这份心思没变。</p>
+<div class="fun-fact">💡 万一身边人疑似一氧化碳中毒，记三步。先开窗通风，把人移到空气流通处，再拨打120。先让空气流动，不要急着开灯或打火。</div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="冬夜家庭餐桌炭火锅冒着热气，旁边窗户留着通风缝，炭盆放在门外空地" class="dino-image">
+            <div class="image-caption">炭火锅配密闭房间最危险，开窗留缝通风，炭火才能只在锅里不在空气里。</div>
+        </div>
+        
+        <div class="quiz-section" data-quiz="5">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">商代温鼎比普通鼎多了什么本事？</p>
+                <ul class="q-opts">
+                    <li data-k="A">鼎足多了一条腿站得更稳</li>
+                    <li data-k="B">多了放炭火的夹层</li>
+                    <li data-k="C">换成了透明的玻璃锅盖</li>
+                    <li data-k="D">鼎里装了能烧水的电热棒</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：温鼎鼎身分上下两层，下层火膛放炭，相当于给食物配了随身小火炉，随时保温。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">宋代记载的涮吃法「拨霞供」，涮的是什么肉？</p>
+                <ul class="q-opts">
+                    <li data-k="A">兔肉</li>
+                    <li data-k="B">羊肉</li>
+                    <li data-k="C">毛肚</li>
+                    <li data-k="D">牛肉</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：林洪在《山家清供》里记下雪天涮兔肉的吃法，兔肉切薄片入汤摆熟再蘸汁。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">潮汕牛肉锅里涮约8秒的吊龙，是牛身上哪里的肉？</p>
+                <ul class="q-opts">
+                    <li data-k="A">牛尾巴尖上厚韧的老肉</li>
+                    <li data-k="B">牛肚子上的肥油</li>
+                    <li data-k="C">牛蹄子里的筋</li>
+                    <li data-k="D">牛脊背上的长条肉</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：吊龙是牛脊背上的长条肉，肥瘦相间，在牛骨清汤里涮约8秒就够。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">肉片切得越薄熟得越快，最主要的原因是什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">薄片颜色深吸热更快</li>
+                    <li data-k="B">薄片在锅里占地方更大</li>
+                    <li data-k="C">热走到中心的距离更短</li>
+                    <li data-k="D">薄片更容易粘在筷子上</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：热要从汤传进肉的每一处，肉片越薄热走到中心的距离越短，十几秒就能熟透。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">在密闭包间里用炭火锅，最大的危险是什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">汤沸腾时水蒸气太多</li>
+                    <li data-k="B">一氧化碳悄悄积聚</li>
+                    <li data-k="C">肉煮太久产生毒素</li>
+                    <li data-k="D">灯光太暗容易绊倒</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：木炭燃烧不充分产生一氧化碳，它无色无味，中毒的人往往毫无察觉，必须开窗通风。</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢你读到这里，愿科学帮你把生活看得更清楚。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本文由 AI 助手小巴撰写并核对资料</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
