@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>为什么花不在同一个时间开</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>为什么花不在同一个时间开</h1>
+            <p class="subtitle">一块花坛三种闹钟：数白天、攒冷量、算积温，加上传粉者分班，拼成一年四季的排班表</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="小区花坛里蜡梅盛放而桃枝光秃的对照场景" class="dino-image">
+            <div class="image-caption">同一块花坛，蜡梅2月开，桃花3月开，向日葵要等到7月：闹钟拨法不同，花期就错开了。</div>
+        </div>
+
+        <h2>第一章 · 同一块花坛，闹钟各不相同</h2>
+<p>2月的上海市一处小区花坛，蜡梅先开了。旁边那株桃花没动静，要等到3月中下旬。再旁边的向日葵更沉得住气，7月才登场。</p>
+<p>同一场雨、同一块土，三种花的闹钟拨到了不同时刻。人们常以为开花就是天气暖了自然开，其实这个说法只对一小半。</p>
+<p>真正的规则是：每种植物体内装着一套读环境的系统。系统读到特定信号，才启动开花程序。天气暖和只是信号之一。</p>
+<p>更意外的是，这套闹钟还能被人工拨快拨慢。春节花市上的牡丹开得正盛，可牡丹的自然花期在4到5月。花农替它凑齐信号，让它提前到1月开。</p>
+<p>花为什么要把时间错开？这不是植物商量好的，而是竞争逼出来的。</p>
+<p>就像同一条街上几家餐馆不会同时开门抢同一拨客人，花也要错峰。实际上，错开时间，每朵花分到的传粉者与养分才够。</p>
+<div class="fun-fact">💡 春节看牡丹，看的其实是被拨快了三个月的钟。唐代就有温室催花技术，当时叫「堂花」，用暖房让牡丹提前到冬天开。</div>
+
+        <h2>第二章 · 三套闹钟：数白天、攒冷量、算积温</h2>
+<p>前面说了植物有一套读环境的系统，这一章把它拆开看。植物学家找到的开关主要有三种。一种数白天的长短，一种数寒冷的多少，一种数温暖的总量。</p>
+<p>第一种是光周期，指的是植物数白昼长度的本事。叶子里的感光色素记录夜有多长，数到某个门槛就发信号。</p>
+<p>油菜和菠菜属于长日植物，昼变长的春夏之交启动开花。菊花和一品红属于短日植物，要等昼变短的秋天。叫「长日」「短日」是历史误会，植物真正数的是不间断黑夜的长度。</p>
+<p>第二种是春化，指的是有些种子或芽必须被冷够一阵才肯开花。冬小麦秋播后经过整个冬天的低温，来年夏天抽穗。</p>
+<p>要是把冬小麦改到春天播，它一路长叶就是不结穗。研究者测过，冬小麦需要约40到60天的低温积累，量不够程序不启动。</p>
+<p>春化相当于把「冬天真的来过」记在体内。记住了冬天，植物才不会在霜冻前白白开一场花。</p>
+<p>第三种是积温，指的是把每天高于起点的温度攒起来的总和。杏树要攒够约1000摄氏度·日的有效积温才进入花期。这个算法听着机械，却相当准，果农预报花期用的就是它。</p>
+<p>换算一下，1000摄氏度·日差不多是日均25摄氏度的温暖天气攒上40天的量。三种闹钟常常配合使用：很多植物先靠春化过冬，再等光周期和积温确认春天真的来了，才正式开花。</p>
+<p>把三套闹钟合看，植物其实在核对自己的身份证——三关就是三条身份信息。数白天知道自己是什么类型，攒冷量确认冬天过了，算积温确认热量到位。三关都过，开花程序才允许运行。</p>
+
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="植物的三套开花闹钟：数白天、攒冷量、算积温，三条信号通路汇入开花程序">
+  <rect x="0" y="0" width="760" height="470" fill="#f7fafc"/>
+  <text x="380" y="30" font-size="17" font-weight="bold" fill="#1f3a2e" text-anchor="middle">三套开花闹钟</text>
+  <text x="56" y="58" font-size="14" fill="#556">读图顺序：先看顶部图例，再从左往右看三条通路，最后看下方汇总框。</text>
+  <rect x="56" y="70" width="14" height="14" fill="#2e7d46"/>
+  <text x="78" y="82" font-size="13" fill="#333">绿框＝数白天（光周期）</text>
+  <rect x="260" y="70" width="14" height="14" fill="#8d5a2b"/>
+  <text x="282" y="82" font-size="13" fill="#333">棕框＝攒冷量（春化）</text>
+  <rect x="470" y="70" width="14" height="14" fill="#c05030"/>
+  <text x="492" y="82" font-size="13" fill="#333">红框＝算积温</text>
+
+  <rect x="40" y="110" width="210" height="96" rx="10" fill="#e7f2ea" stroke="#2e7d46" stroke-width="1.6"/>
+  <text x="145" y="138" font-size="15" font-weight="bold" fill="#1e5c33" text-anchor="middle">数白天</text>
+  <text x="145" y="162" font-size="13" fill="#2c4a38" text-anchor="middle">叶内感光色素记录夜长</text>
+  <text x="145" y="184" font-size="13" fill="#2c4a38" text-anchor="middle">数到门槛即发信号</text>
+
+  <rect x="275" y="110" width="210" height="96" rx="10" fill="#f3ece1" stroke="#8d5a2b" stroke-width="1.6"/>
+  <text x="380" y="138" font-size="15" font-weight="bold" fill="#6e4419" text-anchor="middle">攒冷量</text>
+  <text x="380" y="162" font-size="13" fill="#5a422a" text-anchor="middle">芽或种子经历40～60天低温</text>
+  <text x="380" y="184" font-size="13" fill="#5a422a" text-anchor="middle">攒够才解除「不准开」</text>
+
+  <rect x="510" y="110" width="210" height="96" rx="10" fill="#faece8" stroke="#c05030" stroke-width="1.6"/>
+  <text x="615" y="138" font-size="15" font-weight="bold" fill="#93361c" text-anchor="middle">算积温</text>
+  <text x="615" y="162" font-size="13" fill="#6e3421" text-anchor="middle">每天高于起点的温度相加</text>
+  <text x="615" y="184" font-size="13" fill="#6e3421" text-anchor="middle">如杏树约1000摄氏度·日</text>
+
+  <line x1="145" y1="206" x2="145" y2="250" stroke="#555" stroke-width="2.5" marker-end="url(#ag)"/>
+  <line x1="380" y1="206" x2="380" y2="250" stroke="#555" stroke-width="2.5" marker-end="url(#ag)"/>
+  <line x1="615" y1="206" x2="615" y2="250" stroke="#555" stroke-width="2.5" marker-end="url(#ag)"/>
+  <defs>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect x="150" y="252" width="460" height="86" rx="10" fill="#eef3e5" stroke="#4a7a3a" stroke-width="2"/>
+  <text x="380" y="284" font-size="16" font-weight="bold" fill="#2c5a1e" text-anchor="middle">开花程序启动</text>
+  <text x="380" y="310" font-size="13" fill="#3c5a2c" text-anchor="middle">三关都过才运行；差一关就继续等待</text>
+
+  <rect x="40" y="352" width="680" height="92" rx="8" fill="#e8edf2" stroke="#8fa3b5" stroke-width="1"/>
+  <text x="56" y="380" font-size="15" fill="#3a4a5a">同一种植物挂哪套闹钟，是它在漫长演化里试出来的活法。</text>
+  <text x="56" y="406" font-size="15" fill="#3a4a5a">闹钟拨的时刻不同，花期就错开了——这正是四季有花的起点。</text>
+  <text x="56" y="434" font-size="14" fill="#556">注意：果树与部分木本不完全遵守长日/短日规则，此图说的是主要模式。</text>
+</svg>
+<div class="fun-fact">💡 把菊花放进晚上不黑的房间，它会以为黑夜从没来过，一直不开花。花市里让菊花延后开放，用的就是这个办法。</div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="三套开花闹钟机制示意流程图" class="dino-image">
+            <div class="image-caption">三套开花闹钟：数白天（光周期）、攒冷量（春化）、算积温，三关都过开花程序才启动。</div>
+        </div>
+
+        <h2>第三章 · 谁把闹钟拨到不同的时刻</h2>
+<p>有了三套闹钟，还差一个问题：为什么不同植物把闹钟拨得不一样？答案藏在传粉者身上。</p>
+<p>传粉者指的是帮花搬花粉的动物，它们本身是分班上班的。研究者记录过蜂类首次出现的月份和蛾类活动的时段。把多种传粉者的活跃期排在一条线上，发现各占一段。</p>
+<p>早春花少，蜜蜂一醒就埋头找食；盛夏花多，竞争就激烈。</p>
+<p>对植物来说，把花开在没有对手、又有传粉者上班的时段，授粉最容易成功。就像早餐店赶早市、奶茶店赶午后，各抓各的客流。说白了，植物挑开花时段，就是在挑自己的客流。</p>
+<p>早春开花的植物还有一层考虑：落叶树的叶子还没长出来。这时阳光能直接照到林下地面。</p>
+<p>2月开的檫木、3月开的猪牙花，都赶在树冠合拢前抢阳光。等叶子封顶，这些早春植物的地上任务已经完成。它们的球根靠前一年攒下的养分过活，不必跟盛夏的草本抢光。</p>
+<p>果实成熟的时间也要对上日程。杏树4月开花，6月果实成熟，赶上鸟群迁徙路过，种子正好搭便车散播。开花时间往后一路决定了结果与散种的时刻，整条日程表都挂在最初的闹钟上。</p>
+<p>学者把这叫生态位分工：同一片地方的不同植物把开花时刻错开，等于把传粉者和土壤养分分了时段使用。就像同一条街的早市和夜市分时段营业，谁都不空场，谁也不挤死。</p>
+<div class="fun-fact">💡 有的兰花偏偏把闹钟拨到和邻居完全重合，两种兰花同地同月开，共用同一批传粉蜂。这类特例说明错峰是常态而非铁律。</div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="早春传粉者在花间忙碌的场景" class="dino-image">
+            <div class="image-caption">早春林下阳光充足，赶在树冠合拢前开花，是早春植物抢到的窗口。</div>
+        </div>
+
+        <h2>第四章 · 冬天开花：亏本的专场</h2>
+<p>错峰策略推到极端，就是冬天开花。上海市的1月，气温常在零下，绝大多数传粉昆虫已经停工。此时开花的蜡梅，看上去像在做赔本生意。</p>
+<p>而冬天开花还有一层特别的账要算：对手少。冬天开花的植物种类少，这是它的第一张牌。耐寒的蝇类和早醒的蜂类冬天仍有零星活动。</p>
+<p>对手几乎没有，冬季仅剩的少数传粉者全归冬花调用。这就像深夜还营业的便利店：客人不多，可整条街只剩它一家，来的都是回头客。也就是说，冬花传粉者虽少，竞争者更少。</p>
+<p>这就像深夜还营业的便利店：客人不多，可整条街只剩它一家，来的都是回头客。也就是说，冬花传粉者虽少，竞争者更少。</p>
+<p>第二张牌是气味。研究者测过蜡梅花的香味成分，低温下释放量依然可观。寒风里香味传得远，传粉者在远处就能循味找来。</p>
+<p>冬花有一个意外同盟军：人类。赏梅的习俗从宋代延续到今天。人被花吸引，花借着人被移栽、被保护、被写进诗里，分布越来越广。这不是植物的计划，却是它搭上的便车。</p>
+<p>冬天的代价也真实存在。低温下花粉管生长慢，一次寒潮就可能冻坏整批花。所以冬天开花的植物全加起来种类也不多。</p>
+<p>学界推测，这类冬花物种大多原本生长在冬季温和的地区，随人类移栽才进入更冷的区域。前提是移栽后有人为庇护，纯野生状态下它们很难北扩。</p>
+<p>只有在传粉者够用、冻害可承受这两个条件同时成立时，冬天开花才是一笔合算的生意。少了任何一条，这笔账就翻车。</p>
+<div class="fun-fact">💡 蜡梅不是梅花。梅是蔷薇科，蜡梅是蜡梅科，亲缘隔得远。它俩只是都在冬末开花、都香，名字撞在了一起。</div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="寒冬里蜡梅花在枝头开放的场景" class="dino-image">
+            <div class="image-caption">寒冬里蜡梅开成专场：传粉对手少，但一次寒潮就可能冻坏整批花。</div>
+        </div>
+
+        <h2>第五章 · 一年四季都有花：一张全年排班表</h2>
+<p>三套闹钟加错峰策略，拼起来就是一张全年排班表。把每个月都有哪些代表植物在开列出来，四季有花这件事就看得见了。</p>
+<p>第一种是冬末早春的选手，如蜡梅、梅、迎春。它们靠春化加耐寒本领在低温里开工。第二种是春夏的选手，如油菜、桃花、牡丹，跟着光周期变长和积温上涨走，数量最多。第三种是秋冬的选手，如菊花、桂花，盯住昼变短的信号，赶在霜冻前完成授粉。</p>
+<p>全年排班表还有弹性。气候变暖会让积温提前攒够，花期就往前挪。研究者对比过北京近几十年的物候记录，山桃花期比20世纪70年代平均提前约6到10天。各站点观测口径不一，学界对具体幅度仍有争议。</p>
+<p>人工拨表是排班表的另一种读法。花农把牡丹放进冷库先攒够冷量，再搬进温室补光升温。三套闹钟被逐个手动拨到位，牡丹就在1月开花。反季开花的前提是全程人工控制温光，离开温室它马上回到自己的日程。</p>
+<p>还没解决的问题是花期预报的精度。积温模型对不同年份的误差能到几天，具体机制仍在研究。就像天气预报报得出大趋势、报不准某一天，花期预报也有同样的边界。</p>
+<p>把整张排班表合看，结论其实很朴素。四季有花不是自然的慷慨，而是每种植物在资源有限的条件下各自找到的一段空档。所谓花季，是几百万种植物错峰排班的结果。</p>
+
+<table>
+  <thead><tr><th>季节</th><th>代表植物</th><th>主要在用的闹钟</th></tr></thead>
+  <tbody>
+    <tr><td>冬末早春</td><td>蜡梅、梅、迎春</td><td>春化（冷量攒够）</td></tr>
+    <tr><td>春季</td><td>油菜、桃花、菠菜</td><td>光周期（昼变长）</td></tr>
+    <tr><td>夏季</td><td>向日葵、牡丹（自然花期）</td><td>积温（热量攒够）</td></tr>
+    <tr><td>秋季</td><td>菊花、桂花</td><td>光周期（昼变短）</td></tr>
+    <tr><td>冬季</td><td>蜡梅（延续）、部分山茶</td><td>春化＋耐寒品种</td></tr>
+  </tbody>
+</table>
+<div class="fun-fact">💡 想查你家附近的花期预报，可以看日本的樱花预报。它按积温模型逐日更新，已有几十年历史，误差能压到两三天。</div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="全年花期排班表格状图" class="dino-image">
+            <div class="image-caption">把代表植物按月排开：每个时段都有选手开工，四季有花就是这样拼出来的。</div>
+        </div>
+        
+        <div class="quiz-section" data-quiz="5">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">植物靠什么「知道」该开花了？</p>
+                <ul class="q-opts">
+                    <li data-k="A">一套读环境的系统</li>
+                    <li data-k="B">每天固定不变的生物钟</li>
+                    <li data-k="C">花朵自己的意愿</li>
+                    <li data-k="D">土壤的酸碱度</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：植物体内有一套读环境的系统：数白天、攒冷量、算积温，信号齐了才启动开花。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">冬小麦春天播种为什么不结穗？</p>
+                <ul class="q-opts">
+                    <li data-k="A">春天的阳光太弱</li>
+                    <li data-k="B">低温攒得不够</li>
+                    <li data-k="C">土壤里的养分不够</li>
+                    <li data-k="D">白天太长把穗晒坏了</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：冬小麦需要约40到60天的低温积累（春化）才肯抽穗，春天播种凑不齐这段冷量。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">早春植物赶在落叶树长叶前开花，主要图什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">低温下开花更省力气</li>
+                    <li data-k="B">避开春天的雨水</li>
+                    <li data-k="C">让果实提前成熟</li>
+                    <li data-k="D">抢到林下的阳光</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：落叶树叶子没长出来时，阳光能直照林下地面，早春植物赶在这段窗口完成一年的大部分生产。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">冬天开花的植物少，主要因为什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">冬天白天太短</li>
+                    <li data-k="B">土壤完全冻结</li>
+                    <li data-k="C">传粉者少又怕冻</li>
+                    <li data-k="D">植物冬天停止一切活动</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：冬天传粉昆虫大多停工，寒潮还可能冻坏整批花，只有在传粉者够用、冻害可承受时冬花才合算。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">花农让牡丹1月开花，靠的是？</p>
+                <ul class="q-opts">
+                    <li data-k="A">给它多浇水</li>
+                    <li data-k="B">凑齐三套信号</li>
+                    <li data-k="C">换到南方种上几年</li>
+                    <li data-k="D">搬进暖屋子</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：先冷库攒冷量，再温室补光升温，三套闹钟被逐个手动拨到位，牡丹就提前开。</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢你读到这里，愿科学帮你把生活看得更清楚。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本文由 AI 助手小巴撰写并核对资料</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
