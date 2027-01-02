@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海里哪些“鱼”根本不是鱼</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg, #ffeaa7 0%, #fab1a0 30%, #ff7675 60%, #fd79a8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.95);
+        }
+        h2 {
+            font-size: 32px;
+            color: #2d3436;
+            margin: 40px 0 20px;
+            padding: 15px 25px;
+            background: linear-gradient(90deg, #ff9ff3 0%, #feca57 100%);
+            border-radius: 15px;
+            display: inline-block;
+        }
+        p {
+            font-size: 20px;
+            line-height: 2;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .image-container {
+            width: 100%;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .dino-image {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            /* 出图规格 1080×1280；先把图位按这个比例占住，图没生成时也是一块
+               正常大小的淡绿占位，不会塌成一条、也不会是破图图标 */
+            aspect-ratio: 1080 / 1280;
+            object-fit: cover;
+            background: #e9f2ec;
+        }
+        .image-caption {
+            color: #636e72;
+            font-size: 16px;
+            margin-top: 15px;
+            font-style: italic;
+            background: #ffeaa7;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        .fun-fact.pink {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .fun-fact.green {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        .fun-fact.orange {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .fun-fact-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            font-size: 30px;
+            color: #ddd;
+            margin: 30px 0;
+        }
+        .quiz-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+        .quiz-title {
+            font-size: 28px;
+            color: #e17055;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* ── 互动测试 v2 标准块（2026-10-24 起）──────────────────────
+           题目结构见 assets/quiz-block-template.html，答案写在 data-answer。
+           下面这些样式让它在本页正常显示，并让答题页抓取时不受影响。     */
+        .quiz-question .q-stem {
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .quiz-question .q-opts {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .quiz-question .q-opts li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            line-height: 1.55;
+        }
+        .quiz-question .q-opts li::before {
+            content: attr(data-k) ". ";
+            font-weight: bold;
+            color: #e17055;
+        }
+        .quiz-question .q-ans {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #636e72;
+        }
+        .quiz-question .q-ans summary {
+            cursor: pointer;
+            color: #0984e3;
+            font-weight: 600;
+            outline: none;
+        }
+        .quiz-question .q-ans p {
+            margin: 8px 0 0;
+            padding: 10px 12px;
+            background: #f0f7ff;
+            border-left: 4px solid #0984e3;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .ending {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+        }
+        .ending h3 { font-size: 32px; color: #2d3436; }
+        .ending p { text-align: center; font-size: 18px; color: #636e72; }
+        .back-home-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: rgba(0,0,0,0.08);
+            color: #2d3436;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            border: 2px solid rgba(0,0,0,0.15);
+            transition: background 0.3s, transform 0.2s;
+        }
+        .back-home-btn:hover {
+            background: rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .back-home-btn:active {
+            transform: translateY(0);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 18px; }
+        }
+    </style>
+<!-- sharecode-passthrough:start -->
+<script>
+(function(){
+  var K='rourou_sc';
+  var SC=null, cur=null;
+  try{
+    cur=new URLSearchParams(location.search).get('sharecode');
+    if(cur){ SC=cur; try{ sessionStorage.setItem(K,cur); }catch(e){} }
+    else { try{ SC=sessionStorage.getItem(K); }catch(e){} }
+  }catch(e){}
+  if(!SC) return;
+
+  // 站内地址补 sharecode；站外/已带参/非 http 返回 null
+  function withSC(u){
+    if(!u) return null;
+    try{
+      var x=new URL(u, location.href);
+      if(x.protocol!=='http:' && x.protocol!=='https:') return null;
+      if(x.origin!==location.origin) return null;
+      if(x.searchParams.get('sharecode')===SC) return null;
+      x.searchParams.set('sharecode',SC);
+      return x.href;
+    }catch(e){ return null; }
+  }
+
+  // 无参进入时补参数跳转（脚本捕获不到的情况兜底）
+  if(!cur){
+    var self=withSC(location.href);
+    if(self && !/[?&]sharecode=/.test(location.search)){
+      location.replace(self);
+      return;
+    }
+  }
+
+  // ① 点击拦截：先于站内任何处理器，动态渲染的卡片也覆盖
+  document.addEventListener('click', function(e){
+    var t=e.target;
+    while(t && t!==document && t.tagName!=='A') t=t.parentNode;
+    if(!t || t===document) return;
+    if(t.target && t.target!=='_self') return;
+    var h=t.getAttribute('href');
+    if(!h || /^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+    var nu=withSC(t.href);
+    if(!nu) return;
+    e.preventDefault();
+    e.stopPropagation();
+    location.href=nu;
+  }, true);
+
+  // ② 静态与动态插入的资源统一补参
+  var ATTRS=['src','href','poster','srcset'];
+  var SEL='img[src],img[srcset],video[src],video[poster],audio[src],source[src],source[srcset],'+
+          'script[src],link[rel=stylesheet][href],link[rel=preload][href],a[href]';
+  function fixOne(el,attr){
+    var v=el.getAttribute(attr);
+    if(!v) return;
+    if(attr==='srcset'){
+      var changed=false;
+      var parts=v.split(',').map(function(x){
+        var t=x.trim().split(/\s+/);
+        if(!t[0]) return x;
+        var nu=withSC(t[0]);
+        if(nu){ t[0]=nu; changed=true; }
+        return t.join(' ');
+      });
+      if(changed) el.setAttribute('srcset',parts.join(', '));
+      return;
+    }
+    var nu=withSC(v);
+    if(nu) el.setAttribute(attr,nu);
+  }
+  function fixEl(el){
+    for(var k=0;k<ATTRS.length;k++){
+      if(el.hasAttribute && el.hasAttribute(ATTRS[k])) fixOne(el,ATTRS[k]);
+    }
+  }
+  function fix(root){
+    var scope=(root&&root.querySelectorAll)?root:document;
+    var els=scope.querySelectorAll(SEL);
+    for(var i=0;i<els.length;i++) fixEl(els[i]);
+  }
+
+  // ③ 资源加载失败时补参重试一次（防漏网）
+  document.addEventListener('error', function(e){
+    var el=e.target;
+    if(!el||!el.tagName) return;
+    var tag=el.tagName;
+    if(tag!=='IMG'&&tag!=='VIDEO'&&tag!=='SOURCE'&&tag!=='AUDIO') return;
+    if(el.getAttribute('data-sc-retry')) return;
+    var nu=withSC(el.getAttribute('src')||'');
+    if(!nu) return;
+    el.setAttribute('data-sc-retry','1');
+    el.setAttribute('src',nu);
+  }, true);
+
+  function boot(){
+    fix(document);
+    try{
+      new MutationObserver(function(ms){
+        for(var i=0;i<ms.length;i++){
+          var added=ms[i].addedNodes;
+          for(var j=0;j<added.length;j++){
+            var n=added[j];
+            if(n.nodeType!==1) continue;
+            fixEl(n);
+            if(n.querySelectorAll) fix(n);
+          }
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- sharecode-passthrough:end -->
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>海里哪些“鱼”根本不是鱼</h1>
+            <p class="subtitle">2024年7月，上海市一家海洋馆里，伪虎鲸跃出水面——它用肺呼吸、给幼崽喂奶，根本不是鱼。</p>
+        </div>
+        
+        <!-- ══════════════════════════════════════════════════════════════
+             配图是骨架的一部分，不是内容的一部分。
+             5 个 image-container 已经写好在这里，位置固定：
+               scene_01 = 头图
+               scene_02/03/04/05 = 第 2/3/4/5 章末尾各一张
+             你只填两种占位符，不要自己加/删 <img>，也不要写新的 image-container：
+               ALT1~ALT5 = 画面描述（给读屏和搜索用，一句话）
+               CAP1~CAP5 = 图注（一句人话，说这张图在解释什么）
+             第 1 章不配图；第 5 章末尾那张（科幻）就是收尾。
+             ══════════════════════════════════════════════════════════════ -->
+
+        <div class="image-container">
+            <img src="scene_01.webp" alt="海洋馆表演池里一头伪虎鲸跃出水面，溅起大片水花，背景是观众席剪影" class="dino-image">
+            <div class="image-caption">海洋馆里跃出水面的伪虎鲸：住在水里、名字带鱼，却用肺呼吸——判定它是谁，看构造不看名字。</div>
+        </div>
+
+        <h2>第一章 · 会喷水的“大鱼”，其实不是鱼</h2>
+<p>2024年7月，上海市一家海洋馆的表演池边，一头伪虎鲸冲出水面。它在空中划出一道弧线，落水时溅起一大片白花。</p>
+<p>观众席里有人喊：大鱼跳出来了。其实这个叫法流传很广，却是个误会。伪虎鲸和鲸鱼、海豚一样，都不是鱼。</p>
+<p>它们住在水里，长得像鱼，名字里也带“鱼”字。但它们的祖先原本在陆地上生活，后来才搬进海里。</p>
+<p>这一章先立下结论：名字会说谎，身体构造不会。接下来两章，先讲靠什么判定，再讲它们是怎么一步步回到海里的。</p>
+<div class="fun-fact">💡 趣味框：东汉《说文解字》给“鲸”字的解释只有三个字——“海大鱼”。古人把它当鱼，是因为体型大、又住在水里；构造上的证据，要到两千年后才补齐。</div>
+
+        <h2>第二章 · 四条证据，把鲸从鱼堆里挑出来</h2>
+<p>前面说了名字靠不住，这一章靠构造说话。下面的判定图先记图例再看内容：蓝框是判断问题，绿框和橙框是两种答案。</p>
+
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海洋动物判定流程图：用肺呼吸并给幼崽喂奶的是海洋哺乳动物，用鳃呼吸的是鱼">
+  <rect x="0" y="0" width="760" height="470" rx="12" fill="#f2f6fa"/>
+  <defs>
+    <marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#666"/>
+    </marker>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 Z" fill="#2c6fbb"/>
+    </marker>
+  </defs>
+  <rect x="28" y="20" width="14" height="14" fill="#d7e7f5" stroke="#2c6fbb" stroke-width="1.5"/>
+  <text x="50" y="33" font-size="15" fill="#333">蓝框＝判断问题</text>
+  <rect x="182" y="20" width="14" height="14" fill="#d9f0e4" stroke="#2f9e6e" stroke-width="1.5"/>
+  <text x="204" y="33" font-size="15" fill="#333">绿框＝海洋哺乳动物</text>
+  <rect x="378" y="20" width="14" height="14" fill="#fbe6cc" stroke="#c07d22" stroke-width="1.5"/>
+  <text x="400" y="33" font-size="15" fill="#333">橙框＝不是哺乳动物</text>
+  <line x1="480" y1="27" x2="520" y2="27" stroke="#666" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="528" y="33" font-size="15" fill="#333">箭头＝下一步</text>
+  <rect x="245" y="62" width="270" height="50" rx="8" fill="#d7e7f5" stroke="#2c6fbb" stroke-width="1.5"/>
+  <text x="380" y="93" font-size="17" fill="#1a3a5c" text-anchor="middle">水里遇到一只疑似大鱼</text>
+  <line x1="380" y1="112" x2="380" y2="140" stroke="#2c6fbb" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="200" y="142" width="360" height="54" rx="8" fill="#d7e7f5" stroke="#2c6fbb" stroke-width="1.5"/>
+  <text x="380" y="175" font-size="17" fill="#1a3a5c" text-anchor="middle">它用肺呼吸、给幼崽喂奶吗？</text>
+  <line x1="300" y1="196" x2="190" y2="256" stroke="#2c6fbb" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="216" y="222" font-size="15" fill="#2c6fbb">是</text>
+  <line x1="460" y1="196" x2="570" y2="256" stroke="#2c6fbb" stroke-width="2" marker-end="url(#ar2)"/>
+  <text x="548" y="222" font-size="15" fill="#2c6fbb">否</text>
+  <rect x="40" y="258" width="300" height="66" rx="8" fill="#d9f0e4" stroke="#2f9e6e" stroke-width="1.5"/>
+  <text x="190" y="285" font-size="17" fill="#1c5a3a" text-anchor="middle">海洋哺乳动物</text>
+  <text x="190" y="310" font-size="14" fill="#1c5a3a" text-anchor="middle">例：鲸、海豚、海獭、海牛</text>
+  <rect x="420" y="258" width="300" height="66" rx="8" fill="#fbe6cc" stroke="#c07d22" stroke-width="1.5"/>
+  <text x="570" y="285" font-size="17" fill="#6b4a12" text-anchor="middle">不是哺乳动物</text>
+  <text x="570" y="310" font-size="14" fill="#6b4a12" text-anchor="middle">多数是鱼：用鳃取氧，体温随水温</text>
+  <rect x="40" y="356" width="680" height="106" rx="8" fill="#e8edf2" stroke="#8fa3b5" stroke-width="1"/>
+  <text x="56" y="384" font-size="15" fill="#3a4a5a">答「否」只排除哺乳动物，不等于就是鱼；章鱼、海龟连鱼都不是。</text>
+  <text x="56" y="410" font-size="15" fill="#3a4a5a">尾巴也是线索：鲸的尾鳍横平，靠脊柱上下摆动；鱼的尾鳍竖直，靠左右摆动。</text>
+  <text x="56" y="445" font-size="15" fill="#556">读图顺序：先看图例，再顺着箭头从上往下走。</text>
+</svg>
+<p>先打个比方：鲸下水像潜水员背着氧气瓶，气用完必须上浮。真实的鲸不用瓶子，它的肺更大，肌肉里还能存氧，所以一口气能憋更久。</p>
+<p>第一条证据是呼吸。鲸用肺换气，头顶的喷气孔就是挪了位置的鼻孔。研究者记录到抹香鲸能潜到约2000米，一次憋气约90分钟，换算一下，够看完一整部电影还有富余。鱼用鳃直接从水里取氧，离开水反而先干死。</p>
+<p>第二条证据是体温。鲸和海豚是恒温动物，体温约37℃，不管水多冷都保持稳定。绝大多数鱼是变温动物，体温跟着水温走。想在冷水里安稳过日子，恒温就是入场券。</p>
+<p>第三条证据是繁殖。鲸是胎生，幼崽在妈妈肚子里发育好再出生，出生后要喝奶。鲸奶的脂肪含量约50%，接近膏状，在水里不容易散。鱼大多产卵，一次几千粒，幼崽自谋生路，没有喂奶环节。</p>
+<p>第四条证据藏在尾巴上。鲸的尾鳍是横平的，靠脊柱上下摆动推进。鱼的尾鳍是竖直的，靠左右摆动。看一眼尾巴朝向，常常不用解剖就能先分个大概。</p>
+<p>把四条合起来：肺、恒温、哺乳、横尾。四条全占，就是海洋哺乳动物；只占一半，也不能判给哺乳这边。</p>
+<div class="fun-fact">💡 趣味框：2015年研究者给蓝鲸装上心率记录仪，测到它深潜时心跳降到每分钟约2次；浮上水面进食时，能升到每分钟约37次。</div>
+
+        <div class="image-container">
+            <img src="scene_02.webp" alt="一头抹香鲸浮上海面，头顶喷气孔喷出高高的雾柱，远处是海面与天光" class="dino-image">
+            <div class="image-caption">抹香鲸浮上水面换气：头顶的喷气孔就是挪了位置的鼻孔，肺呼吸是鲸不是鱼的第一条证据。</div>
+        </div>
+
+        <h2>第三章 · 化石链条：从陆地走兽到深海巨兽</h2>
+<p>前面说了四条证据都指向陆地血统，这一章把祖先找出来。化石就是埋在地层里的古代生物遗骸，正好把这条搬家路线摆了出来。</p>
+
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鲸类演化时间轴：从巴基鲸、陆行鲸、龙王鲸到现生鲸，时间约五千万年，后肢逐渐消失">
+  <rect x="0" y="0" width="760" height="430" rx="12" fill="#f2f6fa"/>
+  <defs>
+    <marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 Z" fill="#8a97a5"/>
+    </marker>
+  </defs>
+  <line x1="80" y1="27" x2="150" y2="27" stroke="#8a97a5" stroke-width="2" marker-end="url(#ar3)"/>
+  <text x="158" y="33" font-size="15" fill="#333">时间方向（左旧右新）</text>
+  <circle cx="368" cy="27" r="7" fill="#5a8fc0" stroke="#2c5f8a" stroke-width="1.5"/>
+  <text x="382" y="33" font-size="15" fill="#333">圆点＝各阶段的代表动物</text>
+  <text x="548" y="33" font-size="15" fill="#666">下方灰字＝后肢状态</text>
+  <line x1="60" y1="215" x2="710" y2="215" stroke="#8a97a5" stroke-width="3" marker-end="url(#ar3)"/>
+  <circle cx="150" cy="215" r="9" fill="#5a8fc0" stroke="#2c5f8a" stroke-width="2"/>
+  <circle cx="330" cy="215" r="9" fill="#5a8fc0" stroke="#2c5f8a" stroke-width="2"/>
+  <circle cx="510" cy="215" r="9" fill="#5a8fc0" stroke="#2c5f8a" stroke-width="2"/>
+  <circle cx="660" cy="215" r="9" fill="#5a8fc0" stroke="#2c5f8a" stroke-width="2"/>
+  <text x="150" y="140" font-size="16" fill="#1a3a5c" text-anchor="middle" font-weight="bold">巴基鲸</text>
+  <text x="150" y="166" font-size="14" fill="#3a5a7a" text-anchor="middle">约5000万年前</text>
+  <text x="330" y="140" font-size="16" fill="#1a3a5c" text-anchor="middle" font-weight="bold">陆行鲸</text>
+  <text x="330" y="166" font-size="14" fill="#3a5a7a" text-anchor="middle">约4900万年前</text>
+  <text x="510" y="140" font-size="16" fill="#1a3a5c" text-anchor="middle" font-weight="bold">龙王鲸</text>
+  <text x="510" y="166" font-size="14" fill="#3a5a7a" text-anchor="middle">约4000万年前</text>
+  <text x="660" y="140" font-size="16" fill="#1a3a5c" text-anchor="middle" font-weight="bold">现生鲸</text>
+  <text x="660" y="166" font-size="14" fill="#3a5a7a" text-anchor="middle">现在</text>
+  <text x="150" y="252" font-size="14" fill="#3a5a7a" text-anchor="middle">四肢行走，下浅水捕鱼</text>
+  <text x="150" y="280" font-size="13" fill="#778899" text-anchor="middle">后肢正常</text>
+  <text x="330" y="252" font-size="14" fill="#3a5a7a" text-anchor="middle">四肢变短，善泳</text>
+  <text x="330" y="280" font-size="13" fill="#778899" text-anchor="middle">后肢变短</text>
+  <text x="510" y="252" font-size="14" fill="#3a5a7a" text-anchor="middle">完全海生，体长约15米</text>
+  <text x="510" y="280" font-size="13" fill="#778899" text-anchor="middle">后肢只剩残迹</text>
+  <text x="660" y="252" font-size="14" fill="#3a5a7a" text-anchor="middle">前肢成鳍，尾鳍横平</text>
+  <text x="660" y="280" font-size="13" fill="#778899" text-anchor="middle">后肢消失</text>
+  <rect x="40" y="330" width="680" height="76" rx="8" fill="#e8edf2" stroke="#8fa3b5" stroke-width="1"/>
+  <text x="56" y="360" font-size="15" fill="#3a4a5a">时间轴之外再补一条硬证据：耳骨。从巴基鲸到现生鲸，中耳小骨的形状一脉相承。</text>
+  <text x="56" y="386" font-size="15" fill="#3a4a5a">正因为这块小骨，化石才能确认巴基鲸是鲸的祖先，而不是巧合相似。</text>
+  <text x="56" y="415" font-size="15" fill="#556">读图顺序：先看图例，再从左到右按时间顺序看。</text>
+</svg>
+<p>起点是巴基鲸，大约5000万年前生活在巴基斯坦一带。它体长约1米，比一张课桌长不了多少，四肢行走。最早的研究把它重建得像狼，后来更多化石出土，样子修过好几版。</p>
+<p>但它的耳骨和现生鲸一样特殊，这一点从没变过。这块小骨就是判它为鲸类祖先的硬证据。</p>
+<p>第二棒是陆行鲸，约4900万年前登场。它体长约3米，还能在陆上走，但四肢已经变短，更适合在浅水里追鱼。</p>
+<p>第三棒是龙王鲸，约4000万年前。它完全海生，体长可达约15米，差不多是一辆公交车的长度。后肢只剩几十厘米一小截，撑不起身体。这段残肢就像旧房拆剩的门框——真实情况是它已不承担支撑，只是演化留下的记号。</p>
+<p>现生鲸的后肢彻底消失，前肢变成鳍，尾鳍横平。路线走到这里，一条陆地血脉完成了海洋改造。</p>
+<p>鲸还有一位意外的亲戚：河马。20世纪90年代的分子研究比对基因，发现鲸和河马是近亲，共同祖先约在5400万年前。分类学家因此把鲸并入偶蹄目，就是蹄子数目是偶数的那一大类。</p>
+<p>这些祖先为什么要下水？约5500万年前地球经历一次极热事件，浅海食物变多。岸边的兽类跟着食物进了水，一代代改造身体。</p>
+<div class="fun-fact">💡 趣味框：龙王鲸的学名Basilosaurus意思是“蜥蜴王”。19世纪40年代它刚出土时，学者以为是一头巨型海生蜥蜴，后来看到耳骨和牙齿才改判为哺乳动物。</div>
+
+        <div class="image-container">
+            <img src="scene_03.webp" alt="巴基鲸、陆行鲸、龙王鲸三具化石动物剪影依次排列，后肢逐渐缩小消失" class="dino-image">
+            <div class="image-caption">从巴基鲸到龙王鲸：四肢行走走向完全海生，后肢从正常缩小成残迹，演化链清晰可见。</div>
+        </div>
+
+        <h2>第四章 · 回海的不止鲸：三条独立路线</h2>
+<p>前面讲了鲸这一条路线。其实回海的哺乳动物不止一批，主要有三条路线，出发时间各不相同。</p>
+<p>第一条路线就是鲸类，约5000万年前下水。海豚、江豚、鼠海豚都算这一家。它们改造得最彻底，连后腿都放弃了，终生不再上岸。</p>
+<p>第二条路线是鳍脚类，包括海豹、海狮、海象。鳍脚就是鳍状的脚。它们和熊、鼬是亲戚，改造得比较保守。</p>
+<p>鳍脚类仍在陆地产崽，后肢还能撑地挪动。各家研究对下水时间的测法不一，多算在约2600万年前。海狮有外耳壳，海豹没有，这是在岸边分辨它们的最快办法。</p>
+<p>第三条路线是海牛类，包括海牛和儒艮。它们是素食者，一天能吃几十公斤水草，相当于自身体重的十分之一左右。在世的近亲是大象。</p>
+<p>把三条路线合起来看：肺和奶都是陆上就配好的旧装备，下水要改的只是外壳。三条路线独立出发，却都保留着呼吸和哺乳这两件行李。</p>
+<div class="fun-fact">💡 趣味框：海獭的保暖办法更极端。它几乎没有脂肪层，每平方厘米皮肤能长出约10万根毛，靠毛发锁住空气隔开冷水。这像穿一件充气毛衣，真实情况是毛缝隙里存的是空气，不是绒棉。</div>
+
+        <div class="image-container">
+            <img src="scene_04.webp" alt="海边礁石上，一群海豹趴着休息，其中一头抬起头张望" class="dino-image">
+            <div class="image-caption">岸上休息的海豹群：鳍脚类回海较晚，仍在陆地产崽，是继鲸类之后回海的又一条独立路线。</div>
+        </div>
+
+        <h2>第五章 · 名字大排查：谁是真鱼，谁在借名</h2>
+<p>前面四章把判据配齐了，现在回头清点名字。下表按身体构造判定，不看名字给不给面子。</p>
+
+<table>
+  <thead><tr><th>名字</th><th>是不是鱼</th><th>真实身份</th></tr></thead>
+  <tbody>
+    <tr><td>鲸鱼、海豚</td><td>不是</td><td>海洋哺乳动物：用肺、恒温、喂奶</td></tr>
+    <tr><td>海豹、海狮、海象</td><td>不是</td><td>海洋哺乳动物：鳍脚类，仍回岸上产崽</td></tr>
+    <tr><td>鲸鲨</td><td>是</td><td>软骨鱼：骨架是软骨，现存最大的鱼</td></tr>
+    <tr><td>章鱼、鱿鱼、鲍鱼</td><td>不是</td><td>软体动物：和蜗牛的关系更近</td></tr>
+    <tr><td>甲鱼、鳄鱼</td><td>不是</td><td>爬行动物：用肺呼吸，会下蛋</td></tr>
+    <tr><td>娃娃鱼</td><td>不是</td><td>两栖动物：幼年用鳃，成年用肺</td></tr>
+  </tbody>
+</table>
+<p>表里最容易骗人的是鲸鲨。它名字排在鲸前面，其实是软骨鱼，骨架是软骨而不是硬骨。它用鳃呼吸，体温跟着水温走，体长可达约12米，也是现存最大的鱼。它和鲸的关系，比名字看起来远得多。</p>
+<p>另一批名字里带“鱼”字的，干脆连鱼都不是。章鱼、鱿鱼、鲍鱼是软体动物，身体柔软没有脊椎，和蜗牛的关系更近。甲鱼、鳄鱼是爬行动物，用肺呼吸，会下蛋。娃娃鱼是两栖动物，幼年用鳃，成年用肺。</p>
+<p>这套判据也有边界。有的鲨鱼直接生崽，看着像胎生，但它们既不喂奶也不恒温，所以仍判给鱼。判定从来不靠某一条特征孤立成立，而是看一整套构造。</p>
+<p>还没解决的问题是：座头鲸的歌声到底在传递什么信息，学界仍有争议。想继续追这条线索，可以看鲸落——一头鲸死在深海，尸体能供养整片海底生物几十年。</p>
+<div class="fun-fact">💡 趣味框：想核对化石证据，可以查巴基斯坦卡拉奇塔丘陵的始新世地层——巴基鲸的正型标本就出自那里，公开文献里连耳骨照片都有。</div>
+
+        <div class="image-container">
+            <img src="scene_05.webp" alt="一头巨大的鲸鲨张开大口在水面附近滤食，身边游着小鱼" class="dino-image">
+            <div class="image-caption">张口滤食的鲸鲨：名字带鲸却是软骨鱼，用鳃呼吸，是现存最大的鱼。</div>
+        </div>
+        
+        <div class="quiz-section" data-quiz="5">
+            <div class="quiz-title">🎯 互动小测试</div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">判断一只海里的动物是不是哺乳动物，最硬的证据是什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">尾巴扁平像一支桨</li>
+                    <li data-k="B">肺呼吸、会哺乳</li>
+                    <li data-k="C">永远待在海里</li>
+                    <li data-k="D">名字里有鱼字</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：肺呼吸和哺乳是哺乳动物的核心构造。尾巴和名字都可能骗人——鲸鲨尾鳍扁平却是鱼。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="A">
+                <p class="q-stem">鲸的尾鳍和鱼的尾鳍有什么不同？</p>
+                <ul class="q-opts">
+                    <li data-k="A">横平尾鳍，上下摆动</li>
+                    <li data-k="B">竖直尾鳍，左右摆动</li>
+                    <li data-k="C">横平尾鳍，左右摆动</li>
+                    <li data-k="D">方向相同，大小不同</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>A</b>　解析：尾鳍方向跟着脊柱摆动方向走：鲸靠脊柱上下摆动，鱼靠左右摆动。看尾巴朝向常能先分个大概。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="D">
+                <p class="q-stem">鲸鲨名字里带鲸，它到底是什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">海洋哺乳动物</li>
+                    <li data-k="B">鲸的幼崽</li>
+                    <li data-k="C">海豚的近亲</li>
+                    <li data-k="D">一种软骨鱼</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>D</b>　解析：鲸鲨用鳃呼吸、体温随水温，骨架是软骨，是现存最大的鱼——名字会骗人，构造不会。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="C">
+                <p class="q-stem">在岸边快速分辨海狮和海豹，看什么？</p>
+                <ul class="q-opts">
+                    <li data-k="A">看体型是不是更胖</li>
+                    <li data-k="B">看毛的颜色</li>
+                    <li data-k="C">有没有外耳壳</li>
+                    <li data-k="D">看会不会游泳</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>C</b>　解析：海狮有外耳壳，海豹没有，这是在岸边分辨两者最快、也最靠谱的办法。</p>
+                </details>
+            </div>
+
+            <div class="quiz-question" data-answer="B">
+                <p class="q-stem">章鱼和鲍鱼和鱼的亲缘关系，哪种说法对？</p>
+                <ul class="q-opts">
+                    <li data-k="A">属于鱼类的一种</li>
+                    <li data-k="B">和蜗牛关系更近</li>
+                    <li data-k="C">属于鲸的近亲</li>
+                    <li data-k="D">属于爬行动物</li>
+                </ul>
+                <details class="q-ans"><summary>看答案</summary>
+                    <p><b>B</b>　解析：章鱼、鱿鱼、鲍鱼都是软体动物，身体柔软没有脊椎，和蜗牛的关系比和鱼更近。</p>
+                </details>
+            </div>
+        </div>
+
+        <!-- ⬇⬇ 互动小测试：把 assets/quiz-block-template.html 里的标准块复制到这里 ⬇⬇
+             规则：5 题、4 选项、答案写 data-answer、选项字数相近、干扰项要像真的
+             写完必须跑 python3 update_quiz.py --only <日期目录>，体检不过不许发布 -->
+        
+        <div class="ending">
+            <h3>—— 完 ——</h3>
+            <p>谢谢你读到这里，愿科学帮你把生活看得更清楚。</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #b2bec3;">本文由 AI 助手小巴撰写并核对资料</p>
+            <div style="text-align: left; margin-top: 15px;">
+                <a href="../index.html" class="back-home-btn">🏠 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- rourou-home-btn:start -->
+    <style>
+    #rourou-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,0.92);color:#2d3436;font-size:15px;font-weight:600;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.08);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-home-btn:hover{background:#fff;transform:translateY(-2px);}
+    /* 融合站按钮：深色一颗，表示"去上一层门户"，与白色的站内首页区分开 */
+    #rourou-portal-btn{position:fixed;left:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;
+    display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    background:rgba(45,52,54,0.82);color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.20);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,background .15s;}
+    #rourou-portal-btn:hover{background:rgba(45,52,54,0.94);transform:translateY(-2px);}
+    @media (max-width:600px){
+      #rourou-home-btn{padding:9px 14px;font-size:13px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));}
+      #rourou-portal-btn{padding:8px 13px;font-size:12.5px;left:10px;bottom:calc(60px + env(safe-area-inset-bottom,0px));}
+    }
+    /* 页面自带左下角悬浮按钮（如讲义的「↑ 返回目录」）时上移让位，避免按钮叠在一起 */
+    .fab{bottom:calc(120px + env(safe-area-inset-bottom,0px)) !important;}
+    @media (max-width:919px){.fab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;}}
+    </style>
+    <a id="rourou-home-btn" href="../index.html">🏠 首页</a>
+    <a id="rourou-portal-btn" href="../../index.html">🏛 融合站</a>
+    <script>
+    /* 融合站只在 NAS 部署里有（站点根 /index.html）；GitHub Pages 那边是 404。
+       探一次 HEAD，探不到就收起来，免得线上留一颗死链按钮。 */
+    (function () {
+        var a = document.getElementById('rourou-portal-btn');
+        if (!a || !window.fetch) return;
+        fetch(a.getAttribute('href'), { method: 'HEAD' }).then(function (r) {
+            if (!r.ok) a.parentNode.removeChild(a);
+        }).catch(function () { a.parentNode.removeChild(a); });
+    })();
+    </script>
+    <!-- rourou-home-btn:end -->
+</body>
+</html>
